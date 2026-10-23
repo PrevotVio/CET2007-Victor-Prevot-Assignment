@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
-    public class Character
+    public abstract class Character
     {
         public int ID { get; set; }
         public string Name { get; set; }
@@ -26,5 +26,7 @@ namespace CET2007_Victor_Prevot_Assignment
             Attack = attack;
             Defence = defence;
         }
+
+        public abstract void UseSpecialAbility(Character enemy);
     }
 }
