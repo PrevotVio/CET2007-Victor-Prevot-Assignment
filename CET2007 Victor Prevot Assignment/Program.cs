@@ -12,12 +12,15 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             Trooper rex = new Trooper(1, "Commander Rex", true, 120, 18, 12);
 
-            Console.WriteLine($"Rex's health: {rex.Health}");
-            rex.TakeDamage(30);
-            Console.WriteLine($"Rex's health: {rex.Health}");
-            rex.TakeDamage(30);
-            Console.WriteLine($"Rex's health: {rex.Health}");
-            rex.TakeDamage(130);
+            try
+            {
+                rex.TakeDamage(-20);
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+            }
+
             Console.WriteLine($"Rex's health: {rex.Health}");
             Console.ReadKey();
         }

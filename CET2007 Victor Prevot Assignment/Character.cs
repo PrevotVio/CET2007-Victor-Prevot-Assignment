@@ -31,6 +31,11 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public void TakeDamage(int amount)
         {
+            if (amount < 0)
+            { 
+                throw new ArgumentException("Damage cannot be negative.");
+            }
+
             Health -= amount;
 
             if (Health < 0)
