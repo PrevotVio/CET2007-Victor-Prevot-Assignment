@@ -28,5 +28,15 @@ namespace CET2007_Victor_Prevot_Assignment
         }
 
         public abstract void UseSpecialAbility(Character enemy);
+
+        public void TakeDamage(int amount)
+        {
+            Health -= amount;
+
+            if (Health < 0)
+            {
+                Health = 0;
+            }
+        }
     }
 }
