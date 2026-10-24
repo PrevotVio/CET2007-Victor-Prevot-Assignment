@@ -52,7 +52,9 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("====== CHOOSE YOUR CHARACTER ======");
                         Console.WriteLine("===================================\n");
                         playerCharacter = ChooseCharacter();
-                        enemyCharacter = ChooseEnemy(playerCharacter); 
+                        enemyCharacter = ChooseEnemy(playerCharacter);
+                        playerCharacter.ResetCharacterForNextBattle();
+                        enemyCharacter.ResetCharacterForNextBattle();
                         Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n");
                         Console.WriteLine($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterTypeName()})\n");
                         Console.Write("Press any key to return to the menu...");
@@ -132,7 +134,7 @@ namespace CET2007_Victor_Prevot_Assignment
             return characters[userInput - 1];
         }
 
-        private Character ChooseEnemy(Character player)
+        private Character ChooseEnemy(Character playerCharacter)
         {
             Character enemyCharacter;
 
@@ -140,7 +142,7 @@ namespace CET2007_Victor_Prevot_Assignment
             {
                 enemyCharacter = characters[random.Next(0, characters.Length)];
             }
-            while (player.IsLightSide == enemyCharacter.IsLightSide);
+            while (playerCharacter.IsLightSide == enemyCharacter.IsLightSide);
 
             return enemyCharacter;
         }

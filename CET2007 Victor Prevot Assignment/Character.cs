@@ -75,6 +75,12 @@ namespace CET2007_Victor_Prevot_Assignment
             IsDefending = true;
         }
 
+        public void ResetCharacterForNextBattle()
+        {
+            Health = MaxHealth;
+            IsDefending = false;
+        }
+
         public override string ToString()
         {
             string side;
