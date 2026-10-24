@@ -9,6 +9,7 @@ namespace CET2007_Victor_Prevot_Assignment
     public class Game
     {
         private Character[] characters;
+        private Random random = new Random();
 
         public Game()
         {
@@ -25,6 +26,7 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             bool menuIsRunning = true;
             Character playerCharacter;
+            Character enemyCharacter;
 
             while (menuIsRunning)
             {
@@ -50,7 +52,9 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("====== CHOOSE YOUR CHARACTER ======");
                         Console.WriteLine("===================================\n");
                         playerCharacter = ChooseCharacter();
+                        enemyCharacter = ChooseEnemy(playerCharacter); 
                         Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n");
+                        Console.WriteLine($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterTypeName()})\n");
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         break;
@@ -126,6 +130,19 @@ namespace CET2007_Victor_Prevot_Assignment
             }
 
             return characters[userInput - 1];
+        }
+
+        private Character ChooseEnemy(Character player)
+        {
+            Character enemyCharacter;
+
+            do
+            {
+                enemyCharacter = characters[random.Next(0, characters.Length)];
+            }
+            while (player.IsLightSide == enemyCharacter.IsLightSide);
+
+            return enemyCharacter;
         }
     }
 }
