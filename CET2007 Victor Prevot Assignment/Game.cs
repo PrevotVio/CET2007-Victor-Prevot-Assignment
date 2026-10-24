@@ -24,45 +24,80 @@ namespace CET2007_Victor_Prevot_Assignment
         public void Run()
         {
             bool menuIsRunning = true;
+            Character playerCharacter;
 
             while (menuIsRunning)
             {
+                Console.Clear();
+                Console.WriteLine("=======================");
+                Console.WriteLine("====== MAIN MENU ======");
+                Console.WriteLine("=======================");
                 Console.WriteLine("1. Start battle");
                 Console.WriteLine("2. Search characters");
                 Console.WriteLine("3. Sort characters");
                 Console.WriteLine("4. View characters");
                 Console.WriteLine("5. Exit");
-                
-                Console.Write("Choose an option: ");
+
+                Console.Write("\nChoose an option: ");
                 string userChoice = Console.ReadLine();
+                Console.WriteLine();
 
                 switch (userChoice)
                 {
                     case "1":
-                        Console.WriteLine("Starting battle...");
+                        Console.WriteLine("===================================");
+                        Console.WriteLine("====== CHOOSE YOUR CHARACTER ======");
+                        Console.WriteLine("===================================\n");
+                        playerCharacter = ChooseCharacter();
+                        Console.WriteLine($"\nYou chose {playerCharacter.Name}\n");
+                        Console.Write("Press any key to return to the menu...");
+                        Console.ReadKey();
                         break;
                     case "2":
-                        Console.WriteLine("Searching characters...");
+                        Console.WriteLine("Searching characters...\n");
+                        Console.Write("Press any key to return to the menu...");
+                        Console.ReadKey();
                         break;
                     case "3":
-                        Console.WriteLine("Sorting characters...");
+                        Console.WriteLine("Sorting characters.\n");
+                        Console.Write("Press any key to return to the menu...");
+                        Console.ReadKey();
                         break;
                     case "4":
+                        Console.WriteLine("============================");
+                        Console.WriteLine("====== ALL CHARACTERS ======");
+                        Console.WriteLine("============================\n");
                         foreach (Character c in characters)
                         {
                             Console.WriteLine(c);
                             Console.WriteLine();
                         }
+                        Console.Write("Press any key to return to the menu...");
+                        Console.ReadKey();
                         break;
                     case "5":
                         Console.WriteLine("Exiting program.");
                         menuIsRunning = false;
                         break;
                     default:
-                        Console.WriteLine("Invalid choice.");
+                        Console.WriteLine("Invalid choice.\n");
+                        Console.Write("Press any key to return to the menu...");
+                        Console.ReadKey();
                         break;
                 }
             }
+        }
+
+        private Character ChooseCharacter()
+        {
+            for (int i = 0; i < characters.Length; i++)
+            {
+                Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].GetCharacterTypeName()})");
+            }
+
+            Console.Write("\nChoose your character: ");
+            int userInput = int.Parse(Console.ReadLine());
+            return characters[userInput - 1];
         }
     }
 }
