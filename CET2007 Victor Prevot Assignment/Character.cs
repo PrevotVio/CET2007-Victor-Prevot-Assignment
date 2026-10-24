@@ -15,6 +15,7 @@ namespace CET2007_Victor_Prevot_Assignment
         public int MaxHealth { get; set; }
         public int Attack { get; set; }
         public int Defence { get; set; }
+        public bool IsDefending { get; set; }
 
         public Character(int id, string name, bool isLightSide, int health, int attack, int defence)
         {
@@ -25,15 +26,22 @@ namespace CET2007_Victor_Prevot_Assignment
             MaxHealth = health;
             Attack = attack;
             Defence = defence;
+            IsDefending = false;
         }
 
         public abstract void UseSpecialAbility(Character enemy);
 
-        public void TakeDamage(int amount)
+        public int TakeDamage(int amount)
         {
             if (amount < 0)
             { 
                 throw new ArgumentException("Damage cannot be negative.");
+            }
+
+            if (IsDefending == true)
+            {
+                amount = amount / 2;
+                IsDefending = false;
             }
 
             Health -= amount;
@@ -42,6 +50,27 @@ namespace CET2007_Victor_Prevot_Assignment
             {
                 Health = 0;
             }
+
+            return amount;
+        }
+
+        public int NormalAttack(Character enemy)
+        {
+            int initialDamage = Attack - enemy.Defence;
+
+            if (initialDamage < 1)
+            {
+                initialDamage = 1;
+            }
+
+            int damageTaken = enemy.TakeDamage(initialDamage);
+
+            return damageTaken;
+        }
+
+        public void Defend()
+        {
+            IsDefending = true;
         }
     }
 }

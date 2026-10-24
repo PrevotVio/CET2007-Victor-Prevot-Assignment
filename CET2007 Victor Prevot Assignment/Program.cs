@@ -11,17 +11,15 @@ namespace CET2007_Victor_Prevot_Assignment
         static void Main(string[] args)
         {
             Trooper rex = new Trooper(1, "Commander Rex", true, 120, 18, 12);
+            ForceWielder vader = new ForceWielder(2, "Darth Vader", false, 100, 22, 8);
 
-            try
-            {
-                rex.TakeDamage(-20);
-            }
-            catch (ArgumentException e)
-            {
-                Console.WriteLine($"Error: {e.Message}");
-            }
+            rex.Defend();
+            int dmg = vader.NormalAttack(rex);
+            Console.WriteLine($"Vader hits Rex for {dmg} damage. Rex's health: {rex.Health}");
 
-            Console.WriteLine($"Rex's health: {rex.Health}");
+            dmg = vader.NormalAttack(rex);
+            Console.WriteLine($"Vader hits Rex for {dmg} damage. Rex's health: {rex.Health}");
+
             Console.ReadKey();
         }
     }
