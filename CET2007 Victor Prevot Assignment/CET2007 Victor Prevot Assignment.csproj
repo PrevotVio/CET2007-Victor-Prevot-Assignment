@@ -46,6 +46,7 @@
     <Compile Include="BountyHunter.cs" />
     <Compile Include="Character.cs" />
     <Compile Include="ForceWielder.cs" />
+    <Compile Include="Game.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Trooper.cs" />
