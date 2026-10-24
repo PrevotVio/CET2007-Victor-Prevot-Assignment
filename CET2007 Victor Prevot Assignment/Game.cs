@@ -8,6 +8,19 @@ namespace CET2007_Victor_Prevot_Assignment
 {
     public class Game
     {
+        private Character[] characters;
+
+        public Game()
+        {
+            characters = new Character[6];
+            characters[0] = new ForceWielder(1, "Luke Skywalker", true, 100, 22, 8);
+            characters[1] = new ForceWielder(2, "Darth Vader", false, 100, 22, 8);
+            characters[2] = new BountyHunter(3, "The Mandalorian", true, 90, 25, 6);
+            characters[3] = new BountyHunter(4, "Boba Fett", false, 90, 25, 6);
+            characters[4] = new Trooper(5, "Commander Rex", true, 120, 18, 12);
+            characters[5] = new Trooper(6, "B1 Battle Droid", false, 120, 18, 12);
+        }
+
         public void Run()
         {
             bool menuIsRunning = true;
@@ -35,7 +48,11 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("Sorting characters...");
                         break;
                     case "4":
-                        Console.WriteLine("Viewing characters...");
+                        foreach (Character c in characters)
+                        {
+                            Console.WriteLine(c);
+                            Console.WriteLine();
+                        }
                         break;
                     case "5":
                         Console.WriteLine("Exiting program.");
