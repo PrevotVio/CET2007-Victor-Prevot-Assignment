@@ -16,6 +16,7 @@ namespace CET2007_Victor_Prevot_Assignment
         public int Attack { get; private set; }
         public int Defence { get; private set; }
         public bool IsDefending { get; private set; }
+        public int SpecialAbilityTurnsCooldown { get; private set; }
 
         public Character(int id, string name, bool isLightSide, int health, int attack, int defence)
         {
@@ -95,6 +96,7 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             Health = MaxHealth;
             IsDefending = false;
+            SpecialAbilityTurnsCooldown = 0;
         }
 
         public string LightOrDarkSide()
@@ -111,6 +113,14 @@ namespace CET2007_Victor_Prevot_Assignment
             }
 
             return characterSide;
+        }
+
+        public void ReduceSpecialAbilityCooldown()
+        {
+            if (SpecialAbilityTurnsCooldown > 0)
+            {
+                SpecialAbilityTurnsCooldown -= 1;
+            }
         }
 
         public override string ToString()

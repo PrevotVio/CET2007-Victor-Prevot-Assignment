@@ -24,10 +24,10 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public void Run()
         {
-            bool menuIsRunning = true;
             Character playerCharacter;
             Character enemyCharacter;
-           
+            bool menuIsRunning = true;
+
             while (menuIsRunning)
             {
                 Console.Clear();
