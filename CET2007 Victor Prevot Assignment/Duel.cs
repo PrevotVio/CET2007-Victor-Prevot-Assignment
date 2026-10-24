@@ -86,7 +86,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         isRunning = false;
                         break;
                     default:
-                        Console.WriteLine("Invalid choice.");
+                        Console.WriteLine("Invalid choice.\n");
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
@@ -94,6 +94,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
                 if (EnemyCharacter.IsDefeated())
                 {
+                    DuelOverScreen();
                     Console.WriteLine($"{PlayerCharacter.Name} wins the duel!\n");
 
                     Console.Write("Press any key to continue...");
@@ -102,6 +103,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 }
                 else if (PlayerCharacter.IsDefeated())
                 {
+                    DuelOverScreen();
                     Console.WriteLine($"{EnemyCharacter.Name} wins the duel. You lose!\n");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
@@ -115,6 +117,16 @@ namespace CET2007_Victor_Prevot_Assignment
             int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
 
             Console.WriteLine($"{EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+        }
+
+        private void DuelOverScreen()
+        {
+            Console.Clear();
+            Console.WriteLine("=======================");
+            Console.WriteLine("====== DUEL OVER ======");
+            Console.WriteLine("=======================\n");
+            Console.WriteLine($"{PlayerCharacter.Name}: {PlayerCharacter.Health}/{PlayerCharacter.MaxHealth} HP\n");
+            Console.WriteLine($"{EnemyCharacter.Name}: {EnemyCharacter.Health}/{EnemyCharacter.MaxHealth} HP\n");
         }
     }
 }

@@ -19,7 +19,7 @@ namespace CET2007_Victor_Prevot_Assignment
             characters[2] = new BountyHunter(3, "The Mandalorian", true, 90, 25, 6);
             characters[3] = new BountyHunter(4, "Boba Fett", false, 90, 25, 6);
             characters[4] = new Trooper(5, "Commander Rex", true, 120, 18, 12);
-            characters[5] = new Trooper(6, "B1 Battle Droid", false, 120, 18, 12);
+            characters[5] = new Trooper(6, "B1 Droid", false, 120, 18, 12);
         }
 
         public void Run()
@@ -59,6 +59,9 @@ namespace CET2007_Victor_Prevot_Assignment
 
                         Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n");
                         Console.WriteLine($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterTypeName()})\n");
+
+                        Console.Write("Press any key to start the duel...");
+                        Console.ReadKey();
 
                         Duel duel = new Duel(playerCharacter, enemyCharacter);
                         duel.Run();
