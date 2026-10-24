@@ -31,6 +31,8 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public abstract void UseSpecialAbility(Character enemy);
 
+        public abstract string GetCharacterTypeName();
+
         public int TakeDamage(int amount)
         {
             if (amount < 0)
@@ -71,6 +73,22 @@ namespace CET2007_Victor_Prevot_Assignment
         public void Defend()
         {
             IsDefending = true;
+        }
+
+        public override string ToString()
+        {
+            string side;
+
+            if (IsLightSide == true)
+            {
+                side = "Light";
+            }
+            else
+            {
+                side = "Dark";
+            }
+
+            return $"Character name: {Name}\nSide: {side}\nType: {GetCharacterTypeName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
         }
     }
 }

@@ -11,6 +11,19 @@ namespace CET2007_Victor_Prevot_Assignment
         public ForceWielder(int id, string name, bool isLightSide, int health, int attack, int defence) : base(id, name, isLightSide, health, attack, defence)
         {
         }
+
+        public override string GetCharacterTypeName()
+        {
+            if (IsLightSide == true)
+            {
+                return "Jedi";
+            }
+            else
+            {
+                return "Sith";
+            }
+        }
+
         public override void UseSpecialAbility(Character enemy)
         {
             Console.WriteLine($"{Name} uses their force ability!");
