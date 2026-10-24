@@ -33,27 +33,27 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public abstract string GetCharacterTypeName();
 
-        public int TakeDamage(int amount)
+        public int TakeDamage(int damageAmount)
         {
-            if (amount < 0)
+            if (damageAmount < 0)
             { 
                 throw new ArgumentException("Damage cannot be negative.");
             }
 
             if (IsDefending == true)
             {
-                amount = amount / 2;
+                damageAmount = damageAmount / 2;
                 IsDefending = false;
             }
 
-            Health -= amount;
+            Health -= damageAmount;
 
             if (Health < 0)
             {
                 Health = 0;
             }
 
-            return amount;
+            return damageAmount;
         }
 
         public int NormalAttack(Character enemy)
@@ -83,18 +83,18 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public override string ToString()
         {
-            string side;
+            string characterSide;
 
             if (IsLightSide == true)
             {
-                side = "Light";
+                characterSide = "Light";
             }
             else
             {
-                side = "Dark";
+                characterSide = "Dark";
             }
 
-            return $"Character name: {Name}\nSide: {side}\nType: {GetCharacterTypeName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
+            return $"Character name: {Name}\nSide: {characterSide}\nType: {GetCharacterTypeName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
         }
     }
 }

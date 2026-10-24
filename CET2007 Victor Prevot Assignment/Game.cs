@@ -27,7 +27,7 @@ namespace CET2007_Victor_Prevot_Assignment
             bool menuIsRunning = true;
             Character playerCharacter;
             Character enemyCharacter;
-
+           
             while (menuIsRunning)
             {
                 Console.Clear();
@@ -51,14 +51,18 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("===================================");
                         Console.WriteLine("====== CHOOSE YOUR CHARACTER ======");
                         Console.WriteLine("===================================\n");
+
                         playerCharacter = ChooseCharacter();
                         enemyCharacter = ChooseEnemy(playerCharacter);
                         playerCharacter.ResetCharacterForNextBattle();
                         enemyCharacter.ResetCharacterForNextBattle();
+
                         Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n");
                         Console.WriteLine($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterTypeName()})\n");
-                        Console.Write("Press any key to return to the menu...");
-                        Console.ReadKey();
+
+                        Duel duel = new Duel(playerCharacter, enemyCharacter);
+                        duel.Run();
+
                         break;
                     case "2":
                         Console.WriteLine("Searching characters...\n");
@@ -66,7 +70,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "3":
-                        Console.WriteLine("Sorting characters.\n");
+                        Console.WriteLine("Sorting characters...\n");
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         break;
@@ -75,11 +79,13 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("============================");
                         Console.WriteLine("====== ALL CHARACTERS ======");
                         Console.WriteLine("============================\n");
+
                         foreach (Character c in characters)
                         {
                             Console.WriteLine(c);
                             Console.WriteLine();
                         }
+
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         break;
@@ -87,7 +93,9 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("Exiting program.\n");
                         Console.Write("Press any key to exit the program...");
                         Console.ReadKey();
+
                         menuIsRunning = false;
+
                         break;
                     default:
                         Console.WriteLine("Invalid choice.\n");
