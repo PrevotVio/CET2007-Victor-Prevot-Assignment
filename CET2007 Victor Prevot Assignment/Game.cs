@@ -50,7 +50,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("====== CHOOSE YOUR CHARACTER ======");
                         Console.WriteLine("===================================\n");
                         playerCharacter = ChooseCharacter();
-                        Console.WriteLine($"\nYou chose {playerCharacter.Name}\n");
+                        Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n");
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         break;
@@ -99,8 +99,32 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].GetCharacterTypeName()})");
             }
 
-            Console.Write("\nChoose your character: ");
-            int userInput = int.Parse(Console.ReadLine());
+            bool inputIsValid = false;
+            int userInput = 0;
+            
+            while (!inputIsValid)
+            {
+                Console.Write("\nChoose your character: ");
+
+                try
+                {
+                    userInput = int.Parse(Console.ReadLine());
+
+                    if (userInput < 1 || userInput > characters.Length)
+                    {
+                        Console.WriteLine($"\nChosen character must be between 1 and {characters.Length}.");
+                    }
+                    else
+                    {
+                        inputIsValid = true;
+                    }
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("\nPlease enter a number.");
+                }
+            }
+
             return characters[userInput - 1];
         }
     }
