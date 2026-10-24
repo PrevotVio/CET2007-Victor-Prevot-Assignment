@@ -108,7 +108,7 @@ namespace CET2007_Victor_Prevot_Assignment
                     isRunning = false;
                 }
             }
-        }The
+        }
 
         private void EnemyTurn()
         {
