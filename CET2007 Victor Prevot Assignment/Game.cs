@@ -45,6 +45,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 switch (userChoice)
                 {
                     case "1":
+                        Console.Clear();
                         Console.WriteLine("===================================");
                         Console.WriteLine("====== CHOOSE YOUR CHARACTER ======");
                         Console.WriteLine("===================================\n");
@@ -64,6 +65,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "4":
+                        Console.Clear();
                         Console.WriteLine("============================");
                         Console.WriteLine("====== ALL CHARACTERS ======");
                         Console.WriteLine("============================\n");
@@ -76,7 +78,9 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "5":
-                        Console.WriteLine("Exiting program.");
+                        Console.WriteLine("Exiting program.\n");
+                        Console.Write("Press any key to exit the program...");
+                        Console.ReadKey();
                         menuIsRunning = false;
                         break;
                     default:
