@@ -65,8 +65,8 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "3":
-                        Console.WriteLine($"{PlayerCharacter.Name} uses their special ability!\n");
-                        Console.Write("Press any key to continue...");
+                        PlayerCharacter.UseSpecialAbility(EnemyCharacter);
+                        Console.Write("\nPress any key to continue...");
                         Console.ReadKey();
                         break;
                     case "4":
