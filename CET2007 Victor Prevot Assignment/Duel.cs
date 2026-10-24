@@ -44,7 +44,11 @@ namespace CET2007_Victor_Prevot_Assignment
                 switch (userChoice)
                 {
                     case "1":
-                        Console.WriteLine($"{PlayerCharacter.Name} attacks {EnemyCharacter.Name}!\n");
+                        int attackDamage = PlayerCharacter.NormalAttack(EnemyCharacter);
+                        Console.WriteLine($"{PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
+
+                        EnemyTurn();
+
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
@@ -76,6 +80,13 @@ namespace CET2007_Victor_Prevot_Assignment
                         break;
                 }
             }
+        }
+
+        private void EnemyTurn()
+        {
+            int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
+
+            Console.WriteLine($"{EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
         }
     }
 }
