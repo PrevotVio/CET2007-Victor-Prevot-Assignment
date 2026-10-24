@@ -95,7 +95,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 if (EnemyCharacter.IsDefeated())
                 {
                     DuelOverScreen();
-                    Console.WriteLine($"{PlayerCharacter.Name} wins the duel!\n");
+                    Console.WriteLine($"{PlayerCharacter.Name} wins the duel. The {PlayerCharacter.LightOrDarkSide()} Side prevails! You win!\n");
 
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
@@ -104,7 +104,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 else if (PlayerCharacter.IsDefeated())
                 {
                     DuelOverScreen();
-                    Console.WriteLine($"{EnemyCharacter.Name} wins the duel. You lose!\n");
+                    Console.WriteLine($"{EnemyCharacter.Name} wins the duel. The {EnemyCharacter.LightOrDarkSide()} Side prevails! You lose!\n");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
                     isRunning = false;

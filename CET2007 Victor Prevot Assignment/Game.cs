@@ -57,8 +57,8 @@ namespace CET2007_Victor_Prevot_Assignment
                         playerCharacter.ResetCharacterForNextBattle();
                         enemyCharacter.ResetCharacterForNextBattle();
 
-                        Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n");
-                        Console.WriteLine($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterTypeName()})\n");
+                        Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterSideName()})\n");
+                        Console.WriteLine($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterSideName()})\n");
 
                         Console.Write("Press any key to start the duel...");
                         Console.ReadKey();
@@ -113,7 +113,7 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             for (int i = 0; i < characters.Length; i++)
             {
-                Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].GetCharacterTypeName()})");
+                Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].GetCharacterSideName()})");
             }
 
             bool inputIsValid = false;
