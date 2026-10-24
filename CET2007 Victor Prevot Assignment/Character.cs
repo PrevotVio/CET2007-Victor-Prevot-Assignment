@@ -31,7 +31,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public abstract void UseSpecialAbility(Character enemy);
 
-        public abstract string GetCharacterSideName();
+        public abstract string GetCharacterTypeName();
 
         public int TakeDamage(int damageAmount)
         {
@@ -115,7 +115,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public override string ToString()
         {
-            return $"Character name: {Name}\nSide: {LightOrDarkSide()}\nType: {GetCharacterSideName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
+            return $"Character name: {Name}\nSide: {LightOrDarkSide()}\nType: {GetCharacterTypeName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
         }
     }
 }

@@ -12,7 +12,7 @@ namespace CET2007_Victor_Prevot_Assignment
         { 
         }
 
-        public override string GetCharacterSideName()
+        public override string GetCharacterTypeName()
         {
             if (IsLightSide == true)
             {
