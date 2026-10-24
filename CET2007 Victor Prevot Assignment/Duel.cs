@@ -47,13 +47,20 @@ namespace CET2007_Victor_Prevot_Assignment
                         int attackDamage = PlayerCharacter.NormalAttack(EnemyCharacter);
                         Console.WriteLine($"{PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
 
-                        EnemyTurn();
+                        if (!EnemyCharacter.IsDefeated())
+                        {
+                            EnemyTurn();
+                        }
 
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
                     case "2":
+                        PlayerCharacter.Defend();
                         Console.WriteLine($"{PlayerCharacter.Name} defends themselves!\n");
+
+                        EnemyTurn();
+
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
@@ -63,12 +70,17 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "4":
-                        Console.WriteLine($"Viewing info.\n");
+                        Console.WriteLine(PlayerCharacter);
+                        Console.WriteLine();
+                        Console.WriteLine(EnemyCharacter);
+                        Console.WriteLine();
+
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
                     case "5":
                         Console.WriteLine("Quitting the duel.\n");
+
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         isRunning = false;
@@ -79,8 +91,24 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                 }
+
+                if (EnemyCharacter.IsDefeated())
+                {
+                    Console.WriteLine($"{PlayerCharacter.Name} wins the duel!\n");
+
+                    Console.Write("Press any key to continue...");
+                    Console.ReadKey();
+                    isRunning = false;
+                }
+                else if (PlayerCharacter.IsDefeated())
+                {
+                    Console.WriteLine($"{EnemyCharacter.Name} wins the duel. You lose!\n");
+                    Console.Write("Press any key to continue...");
+                    Console.ReadKey();
+                    isRunning = false;
+                }
             }
-        }
+        }The
 
         private void EnemyTurn()
         {

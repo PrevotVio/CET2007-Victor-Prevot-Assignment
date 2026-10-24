@@ -14,14 +14,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public override string GetCharacterTypeName()
         {
-            if (IsLightSide == true)
-            {
-                return "Bounty Hunter (Light)";
-            }
-            else
-            {
-                return "Bounty Hunter (Dark)";
-            }
+            return "Bounty Hunter";
         }
 
         public override void UseSpecialAbility(Character enemy)

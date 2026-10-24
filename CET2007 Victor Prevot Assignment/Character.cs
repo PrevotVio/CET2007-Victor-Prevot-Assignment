@@ -8,14 +8,14 @@ namespace CET2007_Victor_Prevot_Assignment
 {
     public abstract class Character
     {
-        public int ID { get; set; }
-        public string Name { get; set; }
-        public bool IsLightSide { get; set; }
-        public int Health { get; set; }
-        public int MaxHealth { get; set; }
-        public int Attack { get; set; }
-        public int Defence { get; set; }
-        public bool IsDefending { get; set; }
+        public int ID { get; private set; }
+        public string Name { get; private set; }
+        public bool IsLightSide { get; private set; }
+        public int Health { get; private set; }
+        public int MaxHealth { get; private set; }
+        public int Attack { get; private set; }
+        public int Defence { get; private set; }
+        public bool IsDefending { get; private set; }
 
         public Character(int id, string name, bool isLightSide, int health, int attack, int defence)
         {
@@ -73,6 +73,22 @@ namespace CET2007_Victor_Prevot_Assignment
         public void Defend()
         {
             IsDefending = true;
+        }
+
+        public bool IsDefeated()
+        {
+            bool defeated;
+
+            if (Health == 0)
+            {
+                defeated = true;
+            }
+            else
+            {
+                defeated = false;
+            }
+
+            return defeated;
         }
 
         public void ResetCharacterForNextBattle()
