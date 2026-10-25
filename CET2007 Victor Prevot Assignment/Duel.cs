@@ -145,8 +145,17 @@ namespace CET2007_Victor_Prevot_Assignment
 
         private void EnemyTurn()
         {
+            bool enemyWasConcussed = EnemyCharacter.IsConcussed;
             int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
-            Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+
+            if (enemyWasConcussed)
+            {
+                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} is dazed and hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+            }
+            else
+            {
+                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+            }
         }
 
         private void DisplayRoundNumber(int roundNumber)

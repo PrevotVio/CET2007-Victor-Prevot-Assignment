@@ -31,7 +31,17 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public override void PerformSpecialAbility(Character enemy)
         {
-            Console.WriteLine($"{Name} uses their bounty hunter ability!\n");
+            if (IsLightSide)
+            {
+                Console.WriteLine($"{Name} uses their special ability!");
+            }
+            else
+            {
+                int initialDamage = CalculateNormalAttackDamage(enemy);
+                int damage = enemy.TakeDamage(initialDamage);
+                enemy.Concuss();
+                Console.WriteLine($"{Name} throws a concussion grenade for {damage} damage! {enemy.Name} is dazed.\n");
+            }
         }
     }
 }

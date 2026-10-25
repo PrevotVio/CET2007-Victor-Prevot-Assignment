@@ -32,7 +32,6 @@ namespace CET2007_Victor_Prevot_Assignment
         public override void PerformSpecialAbility(Character enemy)
         {
             Console.WriteLine($"{Name} uses their force ability!\n");
-            Console.WriteLine($"{Name} uses their force ability!\n");
         }
     }
 }

@@ -16,6 +16,7 @@ namespace CET2007_Victor_Prevot_Assignment
         public int Attack { get; private set; }
         public int Defence { get; private set; }
         public bool IsDefending { get; private set; }
+        public bool IsConcussed { get; private set; }
         public int SpecialAbilityTurnsCooldown { get; private set; }
 
         public Character(int id, string name, bool isLightSide, int health, int attack, int defence)
@@ -28,6 +29,7 @@ namespace CET2007_Victor_Prevot_Assignment
             Attack = attack;
             Defence = defence;
             IsDefending = false;
+            IsConcussed = false;
         }
 
         public abstract string GetCharacterTypeName();
@@ -94,6 +96,12 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             int initialDamage = CalculateNormalAttackDamage(enemy);
 
+            if (IsConcussed)
+            {
+                initialDamage = (initialDamage * 70) / 100;
+                IsConcussed = false;
+            }
+
             int damageTaken = enemy.TakeDamage(initialDamage);
 
             return damageTaken;
@@ -114,6 +122,11 @@ namespace CET2007_Victor_Prevot_Assignment
         public void Defend()
         {
             IsDefending = true;
+        }
+
+        public void Concuss()
+        {
+            IsConcussed = true;
         }
 
         public bool IsDefeated()
@@ -152,6 +165,7 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             Health = MaxHealth;
             IsDefending = false;
+            IsConcussed = false;
             SpecialAbilityTurnsCooldown = 0;
         }
 
