@@ -71,6 +71,25 @@ namespace CET2007_Victor_Prevot_Assignment
             return damageAmount;
         }
 
+        public int Heal(int healingAmount)
+        {
+            int oldHealth = Health;
+
+            if (healingAmount < 0)
+            {
+                throw new ArgumentException("Healing cannot be negative.");
+            }
+
+            Health += healingAmount;
+
+            if (Health > MaxHealth)
+            {
+                Health = MaxHealth;
+            }
+
+            return Health - oldHealth;
+        }
+
         public int NormalAttack(Character enemy)
         {
             int initialDamage = Attack - enemy.Defence;
