@@ -24,9 +24,14 @@ namespace CET2007_Victor_Prevot_Assignment
             }
         }
 
-        public override void UseSpecialAbility(Character enemy)
+        public override int GetSpecialAbilityCooldownTurns()
         {
-            Console.WriteLine($"{Name} uses their force ability!");
+            return 3;
+        }
+
+        public override void PerformSpecialAbility(Character enemy)
+        {
+            Console.WriteLine($"{Name} uses their force ability!\n");
         }
     }
 }

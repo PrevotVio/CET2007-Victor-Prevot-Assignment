@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
@@ -20,6 +16,7 @@ namespace CET2007_Victor_Prevot_Assignment
         public void Run()
         {
             bool isRunning = true;
+            int roundNumber = 1;
 
             while (isRunning)
             {
@@ -44,29 +41,55 @@ namespace CET2007_Victor_Prevot_Assignment
                 switch (userChoice)
                 {
                     case "1":
+                        DisplayRoundNumber(roundNumber);
                         int attackDamage = PlayerCharacter.NormalAttack(EnemyCharacter);
-                        Console.WriteLine($"{PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
+                        Console.WriteLine($"[PLAYER] {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
 
                         if (!EnemyCharacter.IsDefeated())
                         {
                             EnemyTurn();
                         }
 
+                        PlayerCharacter.ReduceSpecialAbilityCooldown();
+                        roundNumber += 1;
+
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
                     case "2":
+                        DisplayRoundNumber(roundNumber);
                         PlayerCharacter.Defend();
-                        Console.WriteLine($"{PlayerCharacter.Name} defends themselves!\n");
+                        Console.WriteLine($"[PLAYER] {PlayerCharacter.Name} defends themselves!\n");
 
                         EnemyTurn();
+
+                        PlayerCharacter.ReduceSpecialAbilityCooldown();
+                        roundNumber += 1;
 
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
                     case "3":
-                        PlayerCharacter.UseSpecialAbility(EnemyCharacter);
-                        Console.Write("\nPress any key to continue...");
+                        try
+                        {
+                            DisplayRoundNumber(roundNumber);
+                            Console.Write("[PLAYER] ");
+                            PlayerCharacter.UseSpecialAbility(EnemyCharacter);
+
+                            if (!EnemyCharacter.IsDefeated())
+                            {
+                                EnemyTurn();
+                            }
+
+                            PlayerCharacter.ReduceSpecialAbilityCooldown();
+                            roundNumber += 1;
+                        }
+                        catch (SpecialAbilityOnCooldownException e)
+                        {
+                            Console.WriteLine($"{e.Message}\n");
+                        }
+                        
+                        Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
                     case "4":
@@ -115,8 +138,12 @@ namespace CET2007_Victor_Prevot_Assignment
         private void EnemyTurn()
         {
             int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
+            Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+        }
 
-            Console.WriteLine($"{EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+        private void DisplayRoundNumber(int roundNumber)
+        {
+            Console.WriteLine($"--------- ROUND {roundNumber} ---------\n");
         }
 
         private void DuelOverScreen()

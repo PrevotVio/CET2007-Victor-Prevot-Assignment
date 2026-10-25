@@ -30,9 +30,23 @@ namespace CET2007_Victor_Prevot_Assignment
             IsDefending = false;
         }
 
-        public abstract void UseSpecialAbility(Character enemy);
-
         public abstract string GetCharacterTypeName();
+
+        public abstract int GetSpecialAbilityCooldownTurns();
+
+        public abstract void PerformSpecialAbility(Character enemy);
+
+        public void UseSpecialAbility(Character enemy)
+        {
+            if (!IsSpecialAbilityReady())
+            {
+                throw new SpecialAbilityOnCooldownException($"Special ability on cooldown for {SpecialAbilityTurnsCooldown} more turn(s).");
+            }
+
+            PerformSpecialAbility(enemy);
+
+            StartSpecialAbilityCooldown(GetSpecialAbilityCooldownTurns());
+        }
 
         public int TakeDamage(int damageAmount)
         {
@@ -92,6 +106,22 @@ namespace CET2007_Victor_Prevot_Assignment
             return defeated;
         }
 
+        public bool IsSpecialAbilityReady()
+        {
+            bool abilityReady;
+
+            if (SpecialAbilityTurnsCooldown == 0)
+            {
+                abilityReady = true;
+            }
+            else
+            {
+                abilityReady = false;
+            }
+
+            return abilityReady;
+        }
+
         public void ResetCharacterForNextBattle()
         {
             Health = MaxHealth;
@@ -121,6 +151,11 @@ namespace CET2007_Victor_Prevot_Assignment
             {
                 SpecialAbilityTurnsCooldown -= 1;
             }
+        }
+
+        public void StartSpecialAbilityCooldown(int turns)
+        {
+            SpecialAbilityTurnsCooldown = turns;
         }
 
         public override string ToString()

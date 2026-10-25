@@ -17,9 +17,22 @@ namespace CET2007_Victor_Prevot_Assignment
             return "Bounty Hunter";
         }
 
-        public override void UseSpecialAbility(Character enemy)
+        public override int GetSpecialAbilityCooldownTurns()
         {
-            Console.WriteLine($"{Name} uses their bounty hunter ability!");
+            if (IsLightSide == true)
+            {
+                return 2;
+            }
+            else
+            {
+                return 3;
+            }
+        }
+        
+
+        public override void PerformSpecialAbility(Character enemy)
+        {
+            Console.WriteLine($"{Name} uses their bounty hunter ability!\n");
         }
     }
 }

@@ -34,7 +34,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine("=======================");
                 Console.WriteLine("====== MAIN MENU ======");
                 Console.WriteLine("=======================\n");
-                Console.WriteLine("1. Start battle");
+                Console.WriteLine("1. Start duel");
                 Console.WriteLine("2. Search characters");
                 Console.WriteLine("3. Sort characters");
                 Console.WriteLine("4. View characters");
