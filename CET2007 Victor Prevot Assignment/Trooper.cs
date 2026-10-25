@@ -31,7 +31,30 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public override void PerformSpecialAbility(Character enemy)
         {
-            Console.WriteLine($"{Name} uses their trooper ability!\n");
+            if (IsLightSide)
+            {
+                if (Health == MaxHealth)
+                {
+                    throw new FullHealthException($"{Name} is already at full health!");
+                }
+
+                int cloneStation = (MaxHealth * 20) / 100;
+                int healAmount = Heal(cloneStation);
+                Console.WriteLine($"{Name} sets up a healing station and heals {healAmount} HP!\n");
+            }
+            else
+            {
+                Console.WriteLine($"{Name} calls in a support droid!\n");
+                int damage = CalculateNormalAttackDamage(enemy);
+                int damageTaken = enemy.TakeDamage(damage);
+                Console.WriteLine($"{Name} fires at {enemy.Name} for {damageTaken} damage!");
+                if (!enemy.IsDefeated())
+                {
+                    damageTaken = enemy.TakeDamage(damage);
+                    Console.WriteLine($"Support droid fires at {enemy.Name} for {damageTaken} damage!");
+                }
+                Console.WriteLine("Support droid self destructs!\n");
+            }
         }
     }
 }

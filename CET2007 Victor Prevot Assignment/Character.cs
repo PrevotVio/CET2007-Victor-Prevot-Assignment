@@ -92,16 +92,23 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public int NormalAttack(Character enemy)
         {
-            int initialDamage = Attack - enemy.Defence;
+            int initialDamage = CalculateNormalAttackDamage(enemy);
 
+            int damageTaken = enemy.TakeDamage(initialDamage);
+
+            return damageTaken;
+        }
+
+        public int CalculateNormalAttackDamage(Character enemy)
+        {
+            int initialDamage = Attack - enemy.Defence;
+            
             if (initialDamage < 1)
             {
                 initialDamage = 1;
             }
 
-            int damageTaken = enemy.TakeDamage(initialDamage);
-
-            return damageTaken;
+            return initialDamage;
         }
 
         public void Defend()

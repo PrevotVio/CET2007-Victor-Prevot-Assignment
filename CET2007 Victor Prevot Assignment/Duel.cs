@@ -92,6 +92,10 @@ namespace CET2007_Victor_Prevot_Assignment
                         {
                             Console.WriteLine($"{e.Message}\n");
                         }
+                        catch (FullHealthException e)
+                        {
+                            Console.WriteLine($"{e.Message}\n");
+                        }
                         
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();

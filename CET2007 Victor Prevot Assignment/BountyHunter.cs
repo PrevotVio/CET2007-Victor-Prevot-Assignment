@@ -28,7 +28,6 @@ namespace CET2007_Victor_Prevot_Assignment
                 return 3;
             }
         }
-        
 
         public override void PerformSpecialAbility(Character enemy)
         {
