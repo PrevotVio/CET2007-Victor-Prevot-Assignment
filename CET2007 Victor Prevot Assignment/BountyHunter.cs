@@ -33,7 +33,8 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             if (IsLightSide)
             {
-                Console.WriteLine($"{Name} uses their special ability!");
+                enemy.AddMissChance(80, 40);
+                Console.WriteLine($"{Name} throws a smoke grenade! {enemy.Name} can barely see.\n");
             }
             else
             {

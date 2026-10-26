@@ -148,7 +148,11 @@ namespace CET2007_Victor_Prevot_Assignment
             bool enemyWasConcussed = EnemyCharacter.IsConcussed;
             int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
 
-            if (enemyWasConcussed)
+            if (EnemyCharacter.LastAttackMissed)
+            {
+                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} attacks through the smoke and misses!\n");
+            }
+            else if (enemyWasConcussed)
             {
                 Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} is dazed and hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
             }

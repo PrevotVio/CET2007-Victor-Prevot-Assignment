@@ -18,6 +18,10 @@ namespace CET2007_Victor_Prevot_Assignment
         public bool IsDefending { get; private set; }
         public bool IsConcussed { get; private set; }
         public int SpecialAbilityTurnsCooldown { get; private set; }
+        public int MissChance { get; private set; }
+        public int NextMissChance { get; private set; }
+        public bool LastAttackMissed { get; private set; }
+        private static Random random = new Random();
 
         public Character(int id, string name, bool isLightSide, int health, int attack, int defence)
         {
@@ -30,6 +34,10 @@ namespace CET2007_Victor_Prevot_Assignment
             Defence = defence;
             IsDefending = false;
             IsConcussed = false;
+            SpecialAbilityTurnsCooldown = 0;
+            MissChance = 0;
+            NextMissChance = 0;
+            LastAttackMissed = false;
         }
 
         public abstract string GetCharacterTypeName();
@@ -94,6 +102,26 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public int NormalAttack(Character enemy)
         {
+            LastAttackMissed = false;
+
+            if (MissChance > 0)
+            {
+                int chance = random.Next(1, 101);
+
+                if (chance <= MissChance)
+                {
+                    LastAttackMissed = true;
+                }   
+
+                MissChance = NextMissChance;
+                NextMissChance = 0;
+
+                if (LastAttackMissed)
+                {
+                    return 0;
+                }
+            }
+
             int initialDamage = CalculateNormalAttackDamage(enemy);
 
             if (IsConcussed)
@@ -167,6 +195,8 @@ namespace CET2007_Victor_Prevot_Assignment
             IsDefending = false;
             IsConcussed = false;
             SpecialAbilityTurnsCooldown = 0;
+            MissChance = 0;
+            NextMissChance = 0;
         }
 
         public string LightOrDarkSide()
@@ -196,6 +226,12 @@ namespace CET2007_Victor_Prevot_Assignment
         public void StartSpecialAbilityCooldown(int turns)
         {
             SpecialAbilityTurnsCooldown = turns;
+        }
+
+        public void AddMissChance(int missChance, int nextMissChance)
+        {
+            MissChance = missChance;
+            NextMissChance = nextMissChance;
         }
 
         public override string ToString()
