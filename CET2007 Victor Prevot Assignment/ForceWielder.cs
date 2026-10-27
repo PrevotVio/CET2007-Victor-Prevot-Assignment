@@ -6,12 +6,28 @@ using System.Threading.Tasks;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
+    /// <summary>
+    /// Represents Force users (Jedi or Sith) who have special Force abilities based on their alignment to the Force (Light/Dark).
+    /// </summary>
     public class ForceWielder : Character
     {
+        /// <summary>
+        /// Passes everything to the cCharacter constructor.
+        /// </summary>
+        /// <param name="id">ID for the ForceWielder.</param>
+        /// <param name="name">Name of the ForceWielder.</param>
+        /// <param name="isLightSide">Shows whether the ForceWielder is aligned with the light or the dark side. True = light side, False = dark side.</param>
+        /// <param name="health">Health of ForceWielder.</param>
+        /// <param name="attack">Attack of ForceWielder.</param>
+        /// <param name="defence">Defence of ForceWielder.</param>
         public ForceWielder(int id, string name, bool isLightSide, int health, int attack, int defence) : base(id, name, isLightSide, health, attack, defence)
         {
         }
 
+        /// <summary>
+        /// Returns the character type name based on the side of the Force they're on.
+        /// </summary>
+        /// <returns>A string representing the character type: "Jedi" if aligned with the light side, "Sith" if aligned with the dark side.</returns>
         public override string GetCharacterTypeName()
         {
             if (IsLightSide == true)
@@ -24,11 +40,21 @@ namespace CET2007_Victor_Prevot_Assignment
             }
         }
 
+        /// <summary>
+        /// Gets the number of turns required for the special ability cooldown.
+        /// </summary>
+        /// <returns>The number of turns for the special ability cooldown. In ForceWielder, it's 3 for both sides.</returns>
         public override int GetSpecialAbilityCooldownTurns()
         {
             return 3;
         }
 
+        /// <summary>
+        /// Executes a special ability against the specified enemy, applying different effects based on the side of the Force they're on.
+        /// Light side uses Force Push (75% damage of the normal attack + 50% miss chance in the enemy's next turn). 
+        /// Dark side uses Force Lightning (150% damage of the normal attack + 20% burn on enemy's next turn).
+        /// </summary>
+        /// <param name="enemy">The enemy character targeted by the special ability.</param>
         public override void PerformSpecialAbility(Character enemy)
         {
             if (IsLightSide)
