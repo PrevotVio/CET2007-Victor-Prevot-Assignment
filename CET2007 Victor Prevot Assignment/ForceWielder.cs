@@ -31,7 +31,21 @@ namespace CET2007_Victor_Prevot_Assignment
 
         public override void PerformSpecialAbility(Character enemy)
         {
-            Console.WriteLine($"{Name} uses their force ability!\n");
+            if (IsLightSide)
+            {
+                int initialDamage = (CalculateNormalAttackDamage(enemy) * 75) / 100;
+                int damage = enemy.TakeDamage(initialDamage);
+                enemy.AddMissChance(50, 0);
+                Console.WriteLine($"{Name} uses Force Push for {damage} damage! {enemy.Name} is knocked off balance.\n");
+            }
+            else
+            {
+                int initialDamage = (CalculateNormalAttackDamage(enemy) * 150) / 100;
+                int damage = enemy.TakeDamage(initialDamage);
+                int burn = (damage * 20) / 100;
+                enemy.AddLightningBurn(burn);
+                Console.WriteLine($"{Name} unleashes Force Lightning for {damage} damage! {enemy.Name} is burning.\n");
+            }
         }
     }
 }

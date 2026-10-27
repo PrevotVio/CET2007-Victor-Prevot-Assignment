@@ -145,12 +145,23 @@ namespace CET2007_Victor_Prevot_Assignment
 
         private void EnemyTurn()
         {
+            if (EnemyCharacter.BurnDamage > 0)
+            {
+                int burnDamage = EnemyCharacter.TakeLightningBurnDamage();
+                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} burns for {burnDamage} damage!\n");
+
+                if (EnemyCharacter.IsDefeated())
+                {
+                    return;
+                }
+            }
+
             bool enemyWasConcussed = EnemyCharacter.IsConcussed;
             int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
 
             if (EnemyCharacter.LastAttackMissed)
             {
-                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} attacks through the smoke and misses!\n");
+                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} loses their footing and misses!\n");
             }
             else if (enemyWasConcussed)
             {

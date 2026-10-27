@@ -21,6 +21,7 @@ namespace CET2007_Victor_Prevot_Assignment
         public int MissChance { get; private set; }
         public int NextMissChance { get; private set; }
         public bool LastAttackMissed { get; private set; }
+        public int BurnDamage { get; private set; }
         private static Random random = new Random();
 
         public Character(int id, string name, bool isLightSide, int health, int attack, int defence)
@@ -38,6 +39,7 @@ namespace CET2007_Victor_Prevot_Assignment
             MissChance = 0;
             NextMissChance = 0;
             LastAttackMissed = false;
+            BurnDamage = 0;
         }
 
         public abstract string GetCharacterTypeName();
@@ -197,6 +199,7 @@ namespace CET2007_Victor_Prevot_Assignment
             SpecialAbilityTurnsCooldown = 0;
             MissChance = 0;
             NextMissChance = 0;
+            BurnDamage = 0;
         }
 
         public string LightOrDarkSide()
@@ -233,6 +236,18 @@ namespace CET2007_Victor_Prevot_Assignment
             MissChance = missChance;
             NextMissChance = nextMissChance;
         }
+
+        public void AddLightningBurn(int burnDamage)
+        {
+            BurnDamage = burnDamage;
+        }
+
+        public int TakeLightningBurnDamage()
+        {
+            int lightningBurnDamage = TakeDamage(BurnDamage);
+            BurnDamage = 0;
+            return lightningBurnDamage;
+        }   
 
         public override string ToString()
         {
