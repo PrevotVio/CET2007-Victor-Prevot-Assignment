@@ -12,7 +12,7 @@ namespace CET2007_Victor_Prevot_Assignment
     public class ForceWielder : Character
     {
         /// <summary>
-        /// Passes everything to the cCharacter constructor.
+        /// Passes everything to the Character constructor.
         /// </summary>
         /// <param name="id">ID for the ForceWielder.</param>
         /// <param name="name">Name of the ForceWielder.</param>
