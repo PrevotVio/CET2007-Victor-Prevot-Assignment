@@ -15,12 +15,12 @@ namespace CET2007_Victor_Prevot_Assignment
         public Game()
         {
             characters = new Character[6];
-            characters[0] = CharacterFactory.CreateCharacter("ForceWielder", 1, "Luke Skywalker", true, 100, 22, 8);
-            characters[1] = CharacterFactory.CreateCharacter("ForceWielder", 2, "Darth Vader", false, 100, 22, 8);
-            characters[2] = CharacterFactory.CreateCharacter("BountyHunter", 3, "The Mandalorian", true, 90, 25, 6);
-            characters[3] = CharacterFactory.CreateCharacter("BountyHunter", 4, "Boba Fett", false, 90, 25, 6);
-            characters[4] = CharacterFactory.CreateCharacter("Trooper", 5, "Commander Rex", true, 120, 18, 12);
-            characters[5] = CharacterFactory.CreateCharacter("Trooper", 6, "B1 Droid", false, 120, 18, 12);
+            characters[0] = CharacterFactory.CreateCharacter("ForceWielder", 1, "Luke Skywalker", true, 110, 22, 9);
+            characters[1] = CharacterFactory.CreateCharacter("ForceWielder", 2, "Darth Vader", false, 115, 22, 10);
+            characters[2] = CharacterFactory.CreateCharacter("BountyHunter", 3, "The Mandalorian", true, 100, 24, 8);
+            characters[3] = CharacterFactory.CreateCharacter("BountyHunter", 4, "Boba Fett", false, 90, 26, 6);
+            characters[4] = CharacterFactory.CreateCharacter("Trooper", 5, "Commander Rex", true, 125, 19, 12);
+            characters[5] = CharacterFactory.CreateCharacter("Trooper", 6, "B1 Droid", false, 115, 21, 10);
         }
 
         public void Run()

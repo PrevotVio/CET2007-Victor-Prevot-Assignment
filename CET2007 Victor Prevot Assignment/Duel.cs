@@ -47,7 +47,15 @@ namespace CET2007_Victor_Prevot_Assignment
                     case "1":
                         DisplayRoundNumber(roundNumber);
                         int attackDamage = PlayerCharacter.NormalAttack(EnemyCharacter);
-                        Console.WriteLine($"[PLAYER] {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
+
+                        if (PlayerCharacter.LastAttackCriticalHit)
+                        {
+                            Console.WriteLine($"[PLAYER] CRITICAL HIT! {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"[PLAYER] {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
+                        }
 
                         if (!EnemyCharacter.IsDefeated())
                         {
@@ -162,6 +170,10 @@ namespace CET2007_Victor_Prevot_Assignment
             if (EnemyCharacter.LastAttackMissed)
             {
                 Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} loses their footing and misses!\n");
+            }
+            else if (EnemyCharacter.LastAttackCriticalHit)
+            {
+                Console.WriteLine($"[ENEMY]  CRITICAL HIT! {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
             }
             else if (enemyWasConcussed)
             {
