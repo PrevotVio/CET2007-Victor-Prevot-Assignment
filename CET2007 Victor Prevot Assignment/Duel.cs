@@ -116,8 +116,9 @@ namespace CET2007_Victor_Prevot_Assignment
                         try
                         {
                             DisplayRoundNumber(roundNumber);
-                            Console.Write("[PLAYER] ");
-                            PlayerCharacter.UseSpecialAbility(EnemyCharacter);
+                            string abilityMessage = PlayerCharacter.UseSpecialAbility(EnemyCharacter);
+                            Console.WriteLine($"[PLAYER] {abilityMessage}\n");
+                            Broadcast(abilityMessage);
 
                             if (!EnemyCharacter.IsDefeated())
                             {

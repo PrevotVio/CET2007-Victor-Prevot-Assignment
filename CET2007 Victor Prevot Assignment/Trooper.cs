@@ -56,7 +56,8 @@ namespace CET2007_Victor_Prevot_Assignment
         /// </summary>
         /// <param name="enemy">The enemy character targeted by the special ability.</param>
         /// <exception cref="FullHealthException">Thrown when attempting to heal while already at full health (Light side only).</exception>
-        public override void PerformSpecialAbility(Character enemy)
+        /// <returns>A message with the health healed (Healing Station), or the damage from both shots and the droid self destructing (Support Droid).</returns>
+        public override string PerformSpecialAbility(Character enemy)
         {
             if (IsLightSide)
             {
@@ -67,20 +68,21 @@ namespace CET2007_Victor_Prevot_Assignment
 
                 int cloneStation = (MaxHealth * 20) / 100;
                 int healAmount = Heal(cloneStation);
-                Console.WriteLine($"{Name} sets up a healing station and heals {healAmount} HP!\n");
+                return $"{Name} sets up a healing station and heals {healAmount} HP!";
             }
             else
             {
-                Console.WriteLine($"{Name} calls in a support droid!\n");
+                string supportDroidMessage = $"{Name} calls in a support droid!\n\n";
                 int damage = CalculateNormalAttackDamage(enemy);
                 int damageTaken = enemy.TakeDamage(damage);
-                Console.WriteLine($"{Name} fires at {enemy.Name} for {damageTaken} damage!");
+                supportDroidMessage += $"{Name} fires at {enemy.Name} for {damageTaken} damage!";
                 if (!enemy.IsDefeated())
                 {
                     damageTaken = enemy.TakeDamage(damage);
-                    Console.WriteLine($"Support droid fires at {enemy.Name} for {damageTaken} damage!");
+                    supportDroidMessage += $"\nSupport droid fires at {enemy.Name} for {damageTaken} damage!";
                 }
-                Console.WriteLine("Support droid self destructs!\n");
+                supportDroidMessage += "\nSupport droid self destructs!";
+                return supportDroidMessage;
             }
         }
     }

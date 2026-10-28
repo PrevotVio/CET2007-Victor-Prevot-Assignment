@@ -88,23 +88,26 @@ namespace CET2007_Victor_Prevot_Assignment
         /// Executes the character's unique special ability. Defined by each character subclass to affect either themselves or the enemy.
         /// </summary>
         /// <param name="enemy">Enemy character targeted by the ability.</param>
-        public abstract void PerformSpecialAbility(Character enemy);
+        /// <returns>A message that describes what the special ability did.</returns>
+        public abstract string PerformSpecialAbility(Character enemy);
 
         /// <summary>
         /// Uses the character's special ability in battle. Checks if the skill is off cooldown, applies the effect, and starts the cooldown counter.
         /// </summary>
         /// <param name="enemy">Enemy character targeted by the ability.</param>
         /// <exception cref="SpecialAbilityOnCooldownException">Thrown if the ability is still on cooldown.</exception>
-        public void UseSpecialAbility(Character enemy)
+        /// <returns>The message from the special ability, that will be shown and logged by the duel.</returns>
+        public string UseSpecialAbility(Character enemy)
         {
             if (!IsSpecialAbilityReady())
             {
                 throw new SpecialAbilityOnCooldownException($"Special ability on cooldown for {SpecialAbilityTurnsCooldown} more turn(s).");
             }
 
-            PerformSpecialAbility(enemy);
+            string abilityMessage = PerformSpecialAbility(enemy);
 
             StartSpecialAbilityCooldown(GetSpecialAbilityCooldownTurns());
+            return abilityMessage;
         }
 
         /// <summary>

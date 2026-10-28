@@ -55,19 +55,20 @@ namespace CET2007_Victor_Prevot_Assignment
         /// Dark side throws a Concussion Grenade (deals normal attack damage and inflicts concussed on the enemy, where being concussed means the enemy does 30% less damage on their next attack). 
         /// </summary>
         /// <param name="enemy">The enemy character targeted by the special ability.</param>
-        public override void PerformSpecialAbility(Character enemy)
+        /// <returns>It returns a message saying the enemy can barely see (Smoke Grenade), or the damage dealt and that the enemy is dazed (Concussion Grenade).</returns>
+        public override string PerformSpecialAbility(Character enemy)
         {
             if (IsLightSide)
             {
                 enemy.AddMissChance(80, 40);
-                Console.WriteLine($"{Name} throws a smoke grenade! {enemy.Name} can barely see.\n");
+                return $"{Name} throws a smoke grenade! {enemy.Name} can barely see.";
             }
             else
             {
                 int initialDamage = CalculateNormalAttackDamage(enemy);
                 int damage = enemy.TakeDamage(initialDamage);
                 enemy.Concuss();
-                Console.WriteLine($"{Name} throws a concussion grenade for {damage} damage! {enemy.Name} is dazed.\n");
+                return $"{Name} throws a concussion grenade for {damage} damage! {enemy.Name} is dazed.";
             }
         }
     }

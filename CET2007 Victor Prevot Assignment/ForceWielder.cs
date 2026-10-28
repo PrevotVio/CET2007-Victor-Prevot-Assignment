@@ -55,14 +55,15 @@ namespace CET2007_Victor_Prevot_Assignment
         /// Dark side uses Force Lightning (150% damage of the normal attack + 20% burn on enemy's next turn).
         /// </summary>
         /// <param name="enemy">The enemy character targeted by the special ability.</param>
-        public override void PerformSpecialAbility(Character enemy)
+        /// <returns>A message with how much the damage dealt, and that the enemy is knocked off balance (Force Push) or the enemy is burning (Force Lightning).</returns>
+        public override string PerformSpecialAbility(Character enemy)
         {
             if (IsLightSide)
             {
                 int initialDamage = (CalculateNormalAttackDamage(enemy) * 75) / 100;
                 int damage = enemy.TakeDamage(initialDamage);
                 enemy.AddMissChance(50, 0);
-                Console.WriteLine($"{Name} uses Force Push for {damage} damage! {enemy.Name} is knocked off balance.\n");
+                return $"{Name} uses Force Push for {damage} damage! {enemy.Name} is knocked off balance.";
             }
             else
             {
@@ -70,7 +71,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 int damage = enemy.TakeDamage(initialDamage);
                 int burn = (damage * 20) / 100;
                 enemy.AddLightningBurn(burn);
-                Console.WriteLine($"{Name} unleashes Force Lightning for {damage} damage! {enemy.Name} is burning.\n");
+                return $"{Name} unleashes Force Lightning for {damage} damage! {enemy.Name} is burning.";
             }
         }
     }
