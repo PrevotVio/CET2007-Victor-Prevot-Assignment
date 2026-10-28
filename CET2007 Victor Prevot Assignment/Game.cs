@@ -63,6 +63,8 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
 
                         Duel duel = new Duel(playerCharacter, enemyCharacter);
+                        DuelLogObserver duelLog = new DuelLogObserver("Duel log");
+                        duel.Register(duelLog);
                         duel.Run();
 
                         playerCharacter.ResetCharacterForNextBattle();
@@ -141,6 +143,10 @@ namespace CET2007_Victor_Prevot_Assignment
                 catch (FormatException)
                 {
                     Console.WriteLine("\nPlease enter a number.");
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"Unexpected error. Reason: {e.Message}");
                 }
             }
 

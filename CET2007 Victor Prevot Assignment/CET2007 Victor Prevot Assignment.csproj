@@ -44,7 +44,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CharacterFactory.cs" />
+    <Compile Include="DuelLogObserver.cs" />
     <Compile Include="FullHealthException.cs" />
+    <Compile Include="IObserver.cs" />
+    <Compile Include="Logger.cs" />
     <Compile Include="SpecialAbilityOnCooldownException.cs" />
     <Compile Include="BountyHunter.cs" />
     <Compile Include="Character.cs" />

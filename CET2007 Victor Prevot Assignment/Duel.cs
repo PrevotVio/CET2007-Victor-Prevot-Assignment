@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
@@ -10,17 +11,40 @@ namespace CET2007_Victor_Prevot_Assignment
     {
         private Character PlayerCharacter;
         private Character EnemyCharacter;
+        private IObserver[] observers;
+        private int observersCount;
 
         public Duel(Character playerCharacter, Character enemyCharacter)
         {
             PlayerCharacter = playerCharacter;
             EnemyCharacter = enemyCharacter;
+            observers = new IObserver[5];
+            observersCount = 0;
+        }
+        public void Register(IObserver observer)
+        {
+            if (observersCount < observers.Length)
+            {
+                observers[observersCount] = observer;
+                observersCount += 1;
+                Logger.GetInstance().Log($"{observer.Name} registered.");
+            }
+        }
+
+        private void Broadcast(string message)
+        {
+            for (int i = 0; i < observersCount; i++)
+            {
+                observers[i].Update(message);
+            }
         }
 
         public void Run()
         {
             bool isRunning = true;
             int roundNumber = 1;
+
+            Broadcast($"Duel started: {PlayerCharacter.Name} vs {EnemyCharacter.Name}");
 
             while (isRunning)
             {
@@ -47,15 +71,19 @@ namespace CET2007_Victor_Prevot_Assignment
                     case "1":
                         DisplayRoundNumber(roundNumber);
                         int attackDamage = PlayerCharacter.NormalAttack(EnemyCharacter);
+                        string attackMessage;
 
                         if (PlayerCharacter.LastAttackCriticalHit)
                         {
-                            Console.WriteLine($"[PLAYER] CRITICAL HIT! {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
+                            attackMessage = $"CRITICAL HIT! {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!";
                         }
                         else
                         {
-                            Console.WriteLine($"[PLAYER] {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!\n");
+                            attackMessage = $"{PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!";
                         }
+
+                        Console.WriteLine($"[PLAYER] {attackMessage}\n");
+                        Broadcast(attackMessage);
 
                         if (!EnemyCharacter.IsDefeated())
                         {
@@ -71,7 +99,10 @@ namespace CET2007_Victor_Prevot_Assignment
                     case "2":
                         DisplayRoundNumber(roundNumber);
                         PlayerCharacter.Defend();
-                        Console.WriteLine($"[PLAYER] {PlayerCharacter.Name} defends themselves!\n");
+                        string defendMessage = $"{PlayerCharacter.Name} defends themselves!";
+
+                        Console.WriteLine($"[PLAYER] {defendMessage}\n");
+                        Broadcast(defendMessage);
 
                         EnemyTurn();
 
@@ -119,6 +150,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         break;
                     case "5":
                         Console.WriteLine("Quitting the duel.\n");
+                        Broadcast($"Player ({PlayerCharacter.Name}) quit the duel.");
 
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
@@ -135,7 +167,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 {
                     DuelOverScreen();
                     Console.WriteLine($"{PlayerCharacter.Name} wins the duel. The {PlayerCharacter.LightOrDarkSide()} Side prevails! You win!\n");
-
+                    Broadcast($"Duel ended: {PlayerCharacter.Name} defeats {EnemyCharacter.Name}.");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
                     isRunning = false;
@@ -144,6 +176,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 {
                     DuelOverScreen();
                     Console.WriteLine($"{EnemyCharacter.Name} wins the duel. The {EnemyCharacter.LightOrDarkSide()} Side prevails! You lose!\n");
+                    Broadcast($"Duel ended: {EnemyCharacter.Name} defeats {PlayerCharacter.Name}.");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
                     isRunning = false;
@@ -156,7 +189,10 @@ namespace CET2007_Victor_Prevot_Assignment
             if (EnemyCharacter.BurnDamage > 0)
             {
                 int burnDamage = EnemyCharacter.TakeLightningBurnDamage();
-                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} burns for {burnDamage} damage!\n");
+                string burnMessage = $"{EnemyCharacter.Name} burns for {burnDamage} damage!";
+                
+                Console.WriteLine($"[ENEMY]  {burnMessage}\n");
+                Broadcast(burnMessage);
 
                 if (EnemyCharacter.IsDefeated())
                 {
@@ -166,23 +202,27 @@ namespace CET2007_Victor_Prevot_Assignment
 
             bool enemyWasConcussed = EnemyCharacter.IsConcussed;
             int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
+            string enemyAttackMessage;
 
             if (EnemyCharacter.LastAttackMissed)
             {
-                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} loses their footing and misses!\n");
+                enemyAttackMessage = $"{EnemyCharacter.Name} loses their footing and misses!";
             }
             else if (EnemyCharacter.LastAttackCriticalHit)
             {
-                Console.WriteLine($"[ENEMY]  CRITICAL HIT! {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+                enemyAttackMessage = $"CRITICAL HIT! {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!";
             }
             else if (enemyWasConcussed)
             {
-                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} is dazed and hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+                enemyAttackMessage = $"{EnemyCharacter.Name} is dazed and hits {PlayerCharacter.Name} for {attackDamage} damage!";
             }
             else
             {
-                Console.WriteLine($"[ENEMY]  {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!\n");
+                enemyAttackMessage = $"{EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!";
             }
+
+            Console.WriteLine($"[ENEMY]  {enemyAttackMessage}\n");
+            Broadcast(enemyAttackMessage);
         }
 
         private void DisplayRoundNumber(int roundNumber)
