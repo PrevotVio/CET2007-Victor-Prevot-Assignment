@@ -11,31 +11,25 @@ namespace CET2007_Victor_Prevot_Assignment
     {
         private Character PlayerCharacter;
         private Character EnemyCharacter;
-        private IObserver[] observers;
-        private int observersCount;
+        private List<IObserver> observers;
 
         public Duel(Character playerCharacter, Character enemyCharacter)
         {
             PlayerCharacter = playerCharacter;
             EnemyCharacter = enemyCharacter;
-            observers = new IObserver[5];
-            observersCount = 0;
+            observers = new List<IObserver>();
         }
         public void Register(IObserver observer)
         {
-            if (observersCount < observers.Length)
-            {
-                observers[observersCount] = observer;
-                observersCount += 1;
-                Logger.GetInstance().Log($"{observer.Name} registered.");
-            }
+            observers.Add(observer);
+            Logger.GetInstance().Log($"{observer.Name} registered.");
         }
 
         private void Broadcast(string message)
         {
-            for (int i = 0; i < observersCount; i++)
+            foreach (IObserver observer in observers)
             {
-                observers[i].Update(message);
+                observer.Update(message);
             }
         }
 

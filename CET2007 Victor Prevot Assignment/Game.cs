@@ -9,18 +9,18 @@ namespace CET2007_Victor_Prevot_Assignment
 {
     public class Game
     {
-        private Character[] characters;
+        private List<Character> characters;
         private Random random = new Random();
 
         public Game()
         {
-            characters = new Character[6];
-            characters[0] = CharacterFactory.CreateCharacter("ForceWielder", 1, "Luke Skywalker", true, 110, 22, 9);
-            characters[1] = CharacterFactory.CreateCharacter("ForceWielder", 2, "Darth Vader", false, 115, 22, 10);
-            characters[2] = CharacterFactory.CreateCharacter("BountyHunter", 3, "The Mandalorian", true, 100, 24, 8);
-            characters[3] = CharacterFactory.CreateCharacter("BountyHunter", 4, "Boba Fett", false, 90, 26, 6);
-            characters[4] = CharacterFactory.CreateCharacter("Trooper", 5, "Commander Rex", true, 125, 19, 12);
-            characters[5] = CharacterFactory.CreateCharacter("Trooper", 6, "B1 Droid", false, 115, 21, 10);
+            characters = new List<Character>();
+            characters.Add(CharacterFactory.CreateCharacter("ForceWielder", 1, "Luke Skywalker", true, 110, 22, 9));
+            characters.Add(CharacterFactory.CreateCharacter("ForceWielder", 2, "Darth Vader", false, 115, 22, 10));
+            characters.Add(CharacterFactory.CreateCharacter("BountyHunter", 3, "The Mandalorian", true, 100, 24, 8));
+            characters.Add(CharacterFactory.CreateCharacter("BountyHunter", 4, "Boba Fett", false, 90, 26, 6));
+            characters.Add(CharacterFactory.CreateCharacter("Trooper", 5, "Commander Rex", true, 125, 19, 12));
+            characters.Add(CharacterFactory.CreateCharacter("Trooper", 6, "B1 Droid", false, 115, 21, 10));
         }
 
         public void Run()
@@ -115,7 +115,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
         private Character ChooseCharacter()
         {
-            for (int i = 0; i < characters.Length; i++)
+            for (int i = 0; i < characters.Count; i++)
             {
                 Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].GetCharacterTypeName()})");
             }
@@ -131,9 +131,9 @@ namespace CET2007_Victor_Prevot_Assignment
                 {
                     userInput = int.Parse(Console.ReadLine());
 
-                    if (userInput < 1 || userInput > characters.Length)
+                    if (userInput < 1 || userInput > characters.Count)
                     {
-                        Console.WriteLine($"\nChosen character must be between 1 and {characters.Length}.");
+                        Console.WriteLine($"\nChosen character must be between 1 and {characters.Count}.");
                     }
                     else
                     {
@@ -159,7 +159,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
             do
             {
-                enemyCharacter = characters[random.Next(0, characters.Length)];
+                enemyCharacter = characters[random.Next(0, characters.Count)];
             }
             while (playerCharacter.IsLightSide == enemyCharacter.IsLightSide);
 
