@@ -4,6 +4,7 @@ using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
@@ -36,7 +37,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine("====== MAIN MENU ======");
                 Console.WriteLine("=======================\n");
                 Console.WriteLine("1. Start duel");
-                Console.WriteLine("2. Search characters");
+                Console.WriteLine("2. Search for characters");
                 Console.WriteLine("3. Sort characters");
                 Console.WriteLine("4. View characters");
                 Console.WriteLine("5. Exit");
@@ -72,7 +73,13 @@ namespace CET2007_Victor_Prevot_Assignment
 
                         break;
                     case "2":
-                        Console.WriteLine("Searching characters...\n");
+                        Console.Clear();
+                        Console.WriteLine("===================================");
+                        Console.WriteLine("====== CHARACTER SEARCH MENU ======");
+                        Console.WriteLine("===================================\n");
+
+                        SearchForCharacter();
+
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         break;
@@ -164,6 +171,104 @@ namespace CET2007_Victor_Prevot_Assignment
             while (playerCharacter.IsLightSide == enemyCharacter.IsLightSide);
 
             return enemyCharacter;
+        }
+
+        private Character FindCharacter(int id)
+        {
+            foreach (Character c in characters)
+            {
+                if (id == c.ID)
+                {
+                    return c;
+                }
+            }
+
+            return null;
+        }
+
+        private Character FindCharacter(string name)
+        {
+            foreach (Character c in characters)
+            {
+                if (name.ToLower() == c.Name.ToLower())
+                {
+                    return c;
+                }
+            }
+
+            return null;
+        }
+
+        private void SearchForCharacter()
+        {
+            bool inputIsValid = false;
+            string userInput;
+
+            while (!inputIsValid)
+            {
+                Console.Write("Search character by (Name/ID), or (Back) to return: ");
+
+                userInput = Console.ReadLine().ToLower().Trim();
+
+                if (userInput == "name")
+                {
+                    Console.Write("\nEnter character name: ");
+                    string name = Console.ReadLine().Trim();
+
+                    Character foundCharacter = FindCharacter(name);
+
+                    if (foundCharacter != null)
+                    {
+                        Console.WriteLine("\n--- Character found! ---");
+                        Console.WriteLine($"\n{foundCharacter}\n");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\nNo character found with the name {name}.\n");
+                    }
+
+                    inputIsValid = true;
+                }
+                else if (userInput == "id")
+                {
+                    try
+                    {
+                        Console.Write("\nEnter character ID: ");
+                        int id = int.Parse(Console.ReadLine());
+
+                        Character foundCharacter = FindCharacter(id);
+
+                        if (foundCharacter != null)
+                        {
+                            Console.WriteLine("\n--- Character found! ---");
+                            Console.WriteLine($"\n{foundCharacter}\n");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"\nNo character found with the ID {id}.\n");
+                        }
+
+                        inputIsValid = true;
+                    }
+                    catch (FormatException)
+                    {
+                        Console.WriteLine("\nPlease enter a number.\n");
+                    }
+                    catch (Exception e)
+                    {
+                        Console.WriteLine($"\nUnexpected error. Reason: {e.Message}\n");
+                    }
+                }
+                else if (userInput == "back")
+                {
+                    Console.WriteLine();
+                    inputIsValid = true;
+                }
+                else
+                {
+                    Console.WriteLine("\nPlease enter (Name/ID), or (Back) to return.\n");
+                }
+            }
         }
     }
 }
