@@ -1,18 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.Design;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
+    /// <summary>
+    /// Main game class. Holds the list of all the characters and runs the main menu. Handles the entire game's logic.
+    /// </summary>
     public class Game
     {
+        /// <summary>
+        /// List of all of the characters in the game.
+        /// </summary>
         private List<Character> characters;
+
+        /// <summary>
+        /// Random object that's used to pick a random enemy for each duel.
+        /// </summary>
         private Random random = new Random();
 
+        /// <summary>
+        /// Creates the game, and fills the characters list with the six characters by using the CharacterFactory.
+        /// </summary>
         public Game()
         {
             characters = new List<Character>();
@@ -24,6 +32,9 @@ namespace CET2007_Victor_Prevot_Assignment
             characters.Add(CharacterFactory.CreateCharacter("Trooper", 6, "B1 Droid", false, 115, 21, 10));
         }
 
+        /// <summary>
+        /// Displays the main menu, and handles the user's input choice, repeating until the user chooses to exit the game.
+        /// </summary>
         public void Run()
         {
             Character playerCharacter;
@@ -120,6 +131,11 @@ namespace CET2007_Victor_Prevot_Assignment
             }
         }
 
+        /// <summary>
+        /// Lists every character, and prompts the user to pick one by the number (ID) of the character.
+        /// Keeps repeating and asking the user until a valid number in the given range is entered.
+        /// </summary>
+        /// <returns>The character the user picked.</returns>
         private Character ChooseCharacter()
         {
             for (int i = 0; i < characters.Count; i++)
@@ -160,6 +176,12 @@ namespace CET2007_Victor_Prevot_Assignment
             return characters[userInput - 1];
         }
 
+        /// <summary>
+        /// Chooses a random enemy from the added list of characters. 
+        /// Always chooses the opposite side of the side of the Force than that the player chooses.
+        /// </summary>
+        /// <param name="playerCharacter">The character that the player chose.</param>
+        /// <returns>A random enemy character from the other side of the Force.</returns>
         private Character ChooseEnemy(Character playerCharacter)
         {
             Character enemyCharacter;
@@ -173,6 +195,12 @@ namespace CET2007_Victor_Prevot_Assignment
             return enemyCharacter;
         }
 
+        /// <summary>
+        /// Searches the characters list for a character with the given ID using the linear search algorithm.
+        /// Overloaded method.
+        /// </summary>
+        /// <param name="id">The character ID to search for.</param>
+        /// <returns>The character with that ID, or returns null if the character isn't found.</returns>
         private Character FindCharacter(int id)
         {
             foreach (Character c in characters)
@@ -186,6 +214,12 @@ namespace CET2007_Victor_Prevot_Assignment
             return null;
         }
 
+        /// <summary>
+        /// Searches the characters list for a character with the given name using the linear search algorithm.
+        /// Overloaded method.
+        /// </summary>
+        /// <param name="name">The character name to search for.</param>
+        /// <returns>The character with that name, or returns null if the character isn't found.</returns>
         private Character FindCharacter(string name)
         {
             foreach (Character c in characters)
@@ -199,6 +233,10 @@ namespace CET2007_Victor_Prevot_Assignment
             return null;
         }
 
+        /// <summary>
+        /// Displays as search menu. Asks the user whether to search by character name or ID (or go back), then reads the search value,
+        /// and shows the character found, or a "character not found" message. Keeps asking until a valid choice is made.
+        /// </summary>
         private void SearchForCharacter()
         {
             bool inputIsValid = false;

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace CET2007_Victor_Prevot_Assignment
+﻿namespace CET2007_Victor_Prevot_Assignment
 {
     /// <summary>
     /// Represents Troopers (Clones or Droids) who have special abilities based on their alignment to the Force (Light/Dark).
