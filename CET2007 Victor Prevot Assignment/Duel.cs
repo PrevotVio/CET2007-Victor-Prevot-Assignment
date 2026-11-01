@@ -141,8 +141,8 @@ namespace CET2007_Victor_Prevot_Assignment
                     case "3":
                         try
                         {
-                            DisplayRoundNumber(roundNumber);
                             string abilityMessage = PlayerCharacter.UseSpecialAbility(EnemyCharacter);
+                            DisplayRoundNumber(roundNumber);
                             Console.WriteLine($"[PLAYER] {abilityMessage}\n");
                             Broadcast(abilityMessage);
 
@@ -258,11 +258,13 @@ namespace CET2007_Victor_Prevot_Assignment
 
         /// <summary>
         /// Prints the current round number as a header ahead of each round.
+        /// Broadcasts the round number to its registered observers.
         /// </summary>
         /// <param name="roundNumber">The number of the round to display.</param>
         private void DisplayRoundNumber(int roundNumber)
         {
             Console.WriteLine($"--------- ROUND {roundNumber} ---------\n");
+            Broadcast($"--- Round {roundNumber} ---");
         }
 
         /// <summary>
