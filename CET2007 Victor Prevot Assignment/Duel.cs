@@ -3,36 +3,71 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
+    /// <summary>
+    /// Runs a turn based duel between the player's character and a CPU controlled enemy.
+    /// Each round the player picks any given action, after which the enemy attacks, until one of them is defeated or the player quits.
+    /// Also broadcasts every duel event to its registered observers.
+    /// </summary>
     public class Duel
     {
+        /// <summary>
+        /// The character that is controlled by the player.
+        /// </summary>
         private Character PlayerCharacter;
-        private Character EnemyCharacter;
-        private List<IObserver> observers;
 
+        /// <summary>
+        /// The CPU controlled character (the enemy).
+        /// </summary>
+        private Character EnemyCharacter;
+
+        /// <summary>
+        /// The observers that receive every duel event.
+        /// </summary>
+        private List<IObserver> Observers;
+
+        /// <summary>
+        /// Creates a new duel between the two characters.
+        /// </summary>
+        /// <param name="playerCharacter">The character that is controlled by the player.</param>
+        /// <param name="enemyCharacter">The CPU controlled character (the enemy).</param>
         public Duel(Character playerCharacter, Character enemyCharacter)
         {
             PlayerCharacter = playerCharacter;
             EnemyCharacter = enemyCharacter;
-            observers = new List<IObserver>();
+            Observers = new List<IObserver>();
         }
+
+        /// <summary>
+        /// Registers an observer so it receives every event that is broadcast during the duel, and logs that the observer was registered.
+        /// </summary>
+        /// <param name="observer">The observer to add.</param>
         public void Register(IObserver observer)
         {
-            observers.Add(observer);
+            Observers.Add(observer);
             Logger.GetInstance().Log($"{observer.Name} registered.");
         }
 
+        /// <summary>
+        /// Sends a duel event to every registered observer by calling the observers' update method.
+        /// </summary>
+        /// <param name="message">Description of the duel event.</param>
         private void Broadcast(string message)
         {
-            foreach (IObserver observer in observers)
+            foreach (IObserver observer in Observers)
             {
                 observer.Update(message);
             }
         }
 
+        /// <summary>
+        /// Starts the duel and shows the duel menu during each round.
+        /// Every time the player chooses an action, it's performed and followed by the enemy's turn.
+        /// The duel then ends when one of the characters is defeated
+        /// or if the player quits, and then the result is shown and broadcast.
+        /// </summary>
         public void Run()
         {
             bool isRunning = true;
@@ -179,6 +214,10 @@ namespace CET2007_Victor_Prevot_Assignment
             }
         }
 
+        /// <summary>
+        /// Runs the enemy's turn. It applies any lightning burn first (stopping if the enemy is defeated),
+        /// then the enemy does a normal attack. Prints and broadcasts what happened.
+        /// </summary>
         private void EnemyTurn()
         {
             if (EnemyCharacter.BurnDamage > 0)
@@ -220,11 +259,18 @@ namespace CET2007_Victor_Prevot_Assignment
             Broadcast(enemyAttackMessage);
         }
 
+        /// <summary>
+        /// Prints the current round number as a header ahead of each round.
+        /// </summary>
+        /// <param name="roundNumber">The number of the round to display.</param>
         private void DisplayRoundNumber(int roundNumber)
         {
             Console.WriteLine($"--------- ROUND {roundNumber} ---------\n");
         }
 
+        /// <summary>
+        /// Clears the screen and shows the "DUEL OVER" header, and the final health of both of the characters.
+        /// </summary>
         private void DuelOverScreen()
         {
             Console.Clear();
