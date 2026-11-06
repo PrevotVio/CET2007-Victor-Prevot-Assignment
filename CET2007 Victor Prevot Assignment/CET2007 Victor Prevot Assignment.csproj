@@ -45,20 +45,20 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CharacterFactory.cs" />
-    <Compile Include="DuelLogObserver.cs" />
-    <Compile Include="FullHealthException.cs" />
-    <Compile Include="IObserver.cs" />
-    <Compile Include="Logger.cs" />
-    <Compile Include="SpecialAbilityOnCooldownException.cs" />
-    <Compile Include="BountyHunter.cs" />
-    <Compile Include="Character.cs" />
+    <Compile Include="Patterns\CharacterFactory.cs" />
+    <Compile Include="Observer\DuelLogObserver.cs" />
+    <Compile Include="Exceptions\FullHealthException.cs" />
+    <Compile Include="Observer\IObserver.cs" />
+    <Compile Include="Patterns\Logger.cs" />
+    <Compile Include="Exceptions\SpecialAbilityOnCooldownException.cs" />
+    <Compile Include="Characters\BountyHunter.cs" />
+    <Compile Include="Characters\Character.cs" />
     <Compile Include="Duel.cs" />
-    <Compile Include="ForceWielder.cs" />
+    <Compile Include="Characters\ForceWielder.cs" />
     <Compile Include="Game.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Trooper.cs" />
+    <Compile Include="Characters\Trooper.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

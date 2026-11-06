@@ -40,7 +40,7 @@ namespace CET2007_Victor_Prevot_Assignment
             try
             {
                 writer = new StreamWriter("duel_log.txt", true);
-                writer.WriteLine("[LOG - " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "] " + message);
+                writer.WriteLine($"[LOG - {DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] {message}");
             }
             catch (IOException e)
             {
