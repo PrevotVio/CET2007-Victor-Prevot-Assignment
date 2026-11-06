@@ -8,7 +8,7 @@
         /// <summary>
         /// Passes everything to the Character constructor.
         /// </summary>
-        /// <param name="id">ID for the ForceWielder.</param>
+        /// <param name="id">ID of the ForceWielder.</param>
         /// <param name="name">Name of the ForceWielder.</param>
         /// <param name="isLightSide">Shows whether the ForceWielder is aligned with the light or the dark side. True = light side, False = dark side.</param>
         /// <param name="health">Health of ForceWielder.</param>

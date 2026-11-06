@@ -18,18 +18,17 @@ namespace CET2007_Victor_Prevot_Assignment
         /// </summary>
         private Random random = new Random();
 
+        /// <summary>File path to characters save data.</summary>
+        private const string CharactersFilePath = "characters.json";
+        /// <summary>File path to duels save data.</summary>
+        private const string DuelsFilePath = "duels.json";
+
         /// <summary>
-        /// Creates the game, and fills the characters list with the six characters by using the CharacterFactory.
+        /// Creates the game and creates the characters list, which is then filled by LoadCharacters.
         /// </summary>
         public Game()
         {
             characters = new List<Character>();
-            characters.Add(CharacterFactory.CreateCharacter("ForceWielder", 1, "Luke Skywalker", true, 110, 22, 9));
-            characters.Add(CharacterFactory.CreateCharacter("ForceWielder", 2, "Darth Vader", false, 115, 22, 10));
-            characters.Add(CharacterFactory.CreateCharacter("BountyHunter", 3, "The Mandalorian", true, 100, 24, 8));
-            characters.Add(CharacterFactory.CreateCharacter("BountyHunter", 4, "Boba Fett", false, 90, 26, 6));
-            characters.Add(CharacterFactory.CreateCharacter("Trooper", 5, "Commander Rex", true, 125, 19, 12));
-            characters.Add(CharacterFactory.CreateCharacter("Trooper", 6, "B1 Droid", false, 115, 21, 10));
         }
 
         /// <summary>
@@ -39,6 +38,14 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             Character playerCharacter;
             Character enemyCharacter;
+
+            if (LoadCharacters() == false)
+            {
+                Console.Write("Press any key to exit the program...");
+                Console.ReadKey();
+                return;
+            }
+
             bool menuIsRunning = true;
 
             while (menuIsRunning)
@@ -339,6 +346,25 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})");
                 Console.WriteLine($"{c.GetCharacterSpecialAbilityDescription()}\n");
             }
+        }
+
+        /// <summary>
+        /// Loads the characters from characters.json using the SaveDataManager, and turns each saved record
+        /// into a n actual character with the CharacterFactory, before adding it to the characters list.
+        /// </summary>
+        /// <returns>True if the characters were loaded successfully, and false if they couldn't be loaded.</returns>
+        private bool LoadCharacters()
+        {
+            SaveDataManager<CharacterSaveData> saveDataCharacter = new SaveDataManager<CharacterSaveData>(CharactersFilePath);
+
+            List<CharacterSaveData> loadedCharacters = saveDataCharacter.DataLoad();
+
+            foreach (CharacterSaveData c in loadedCharacters)
+            {
+                characters.Add(CharacterFactory.CreateCharacter(c.Type, c.ID, c.Name, c.IsLightSide, c.Health, c.Attack, c.Defence));
+            }
+
+            return true;
         }
     }
 }

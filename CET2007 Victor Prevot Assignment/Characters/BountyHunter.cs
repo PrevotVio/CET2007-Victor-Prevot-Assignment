@@ -8,7 +8,7 @@
         /// <summary>
         /// Passes everything to the Character constructor.
         /// </summary>
-        /// <param name="id">ID for the BountyHunter.</param>
+        /// <param name="id">ID of the BountyHunter.</param>
         /// <param name="name">Name of the BountyHunter.</param>
         /// <param name="isLightSide">Shows whether the BountyHunter is aligned with the light or the dark side. True = light side, False = dark side.</param>
         /// <param name="health">Health of BountyHunter.</param>

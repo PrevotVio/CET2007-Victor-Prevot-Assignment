@@ -8,7 +8,7 @@
         /// <summary>
         /// Passes everything to the Character constructor.
         /// </summary>
-        /// <param name="id">ID for the Trooper.</param>
+        /// <param name="id">ID of the Trooper.</param>
         /// <param name="name">Name of the Trooper.</param>
         /// <param name="isLightSide">Shows whether the Trooper is aligned with the light or the dark side. True = light side, False = dark side.</param>
         /// <param name="health">Health of Trooper.</param>
@@ -43,6 +43,7 @@
             return 4;
         }
 
+        /// <summary>
         /// Gets the description of this trooper's special ability for the Character guide.
         /// </summary>
         /// <returns>The Healing Station description for the light side, or the Support Droid description for the dark side.</returns>

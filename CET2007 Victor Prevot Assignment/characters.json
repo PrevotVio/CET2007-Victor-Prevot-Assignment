@@ -1,0 +1,56 @@
+﻿[
+  {
+    "Type": "ForceWielder",
+    "ID": 1,
+    "Name": "Luke Skywalker",
+    "IsLightSide": true,
+    "Health": 110,
+    "Attack": 22,
+    "Defence": 9
+  },
+  {
+    "Type": "ForceWielder",
+    "ID": 2,
+    "Name": "Darth Vader",
+    "IsLightSide": false,
+    "Health": 115,
+    "Attack": 22,
+    "Defence": 10
+  },
+  {
+    "Type": "BountyHunter",
+    "ID": 3,
+    "Name": "The Mandalorian",
+    "IsLightSide": true,
+    "Health": 100,
+    "Attack": 24,
+    "Defence": 8
+  },
+  {
+    "Type": "BountyHunter",
+    "ID": 4,
+    "Name": "Boba Fett",
+    "IsLightSide": false,
+    "Health": 90,
+    "Attack": 26,
+    "Defence": 6
+  },
+  {
+    "Type": "Trooper",
+    "ID": 5,
+    "Name": "Commander Rex",
+    "IsLightSide": true,
+    "Health": 125,
+    "Attack": 19,
+    "Defence": 12
+  },
+  {
+    "Type": "Trooper",
+    "ID": 6,
+    "Name": "B1 Droid",
+    "IsLightSide": false,
+    "Health": 115,
+    "Attack": 21,
+    "Defence": 10
+  }
+]
