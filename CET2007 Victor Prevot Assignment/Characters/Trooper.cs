@@ -43,6 +43,21 @@
             return 4;
         }
 
+        /// Gets the description of this trooper's special ability for the Character guide.
+        /// </summary>
+        /// <returns>The Healing Station description for the light side, or the Support Droid description for the dark side.</returns>
+        public override string GetCharacterSpecialAbilityDescription()
+        {
+            if (IsLightSide == true)
+            {
+                return "Healing Station (Light)\nSets up a field medical unit that restores 20% of maximum health (capped at full HP).\nCan't be used at full health.\nCooldown: 4 turns";
+            }
+            else
+            {
+                return "Support Droid (Dark)\nCalls in an allied support droid to join the attack.\nYou and the droid each fire a normal attack, then the droid self-destructs.\nThe droid only fires if the enemy is still standing after your shot.\nCooldown: 4 turns";
+            }
+        }
+
         /// <summary>
         /// Executes a special ability against the specified enemy, applying different effects based on the side of the Force they're on.
         /// Light side uses Healing Station (Heals for 20% of max health). 

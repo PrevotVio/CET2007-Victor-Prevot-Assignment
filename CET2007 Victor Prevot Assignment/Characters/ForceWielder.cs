@@ -44,6 +44,22 @@
         }
 
         /// <summary>
+        /// Gets the description of this Force wielder's special ability for the Character guide.
+        /// </summary>
+        /// <returns>The Force Push description for the light side, or the Force Lightning description for the dark side.</returns>
+        public override string GetCharacterSpecialAbilityDescription()
+        {
+            if (IsLightSide == true)
+            {
+                return "Force Push (Light)\nHurls the enemy back with a burst of kinetic energy, dealing 75% damage of a normal attack\nand leaving them off-balance with a 50% miss chance on their next strike.\nCooldown: 3 turns";
+            }
+            else
+            {
+                return "Force Lightning (Dark)\nChannels raw dark energy to blast the target for 150% damage of a normal attack.\nLingering electrical burns deal an additional 20% damage of the lightning strike\n(ignoring defence) at the start of their next turn.\nCooldown: 3 turns";
+            }
+        }
+
+        /// <summary>
         /// Executes a special ability against the specified enemy, applying different effects based on the side of the Force they're on.
         /// Light side uses Force Push (75% damage of the normal attack + 50% miss chance in the enemy's next turn). 
         /// Dark side uses Force Lightning (150% damage of the normal attack + 20% burn on enemy's next turn).

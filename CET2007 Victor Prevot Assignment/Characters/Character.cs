@@ -81,6 +81,13 @@ namespace CET2007_Victor_Prevot_Assignment
         public abstract int GetSpecialAbilityCooldownTurns();
 
         /// <summary>
+        /// Abstract method, gets a description of the character's special ability, which is then shown in the Character special abilities guide.
+        /// Each character subclass returns the description for its own ability, depending on its side of the force.
+        /// </summary>
+        /// <returns>A description of each character side type's special ability description.</returns>
+        public abstract string GetCharacterSpecialAbilityDescription();
+
+        /// <summary>
         /// Executes the character's unique special ability. Defined by each character subclass to affect either themselves or the enemy.
         /// </summary>
         /// <param name="enemy">Enemy character targeted by the ability.</param>

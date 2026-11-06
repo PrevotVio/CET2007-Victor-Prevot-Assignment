@@ -51,7 +51,8 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine("2. Search for characters");
                 Console.WriteLine("3. Sort characters");
                 Console.WriteLine("4. View characters");
-                Console.WriteLine("5. Exit");
+                Console.WriteLine("5. Characters guide");
+                Console.WriteLine("6. Exit");
 
                 Console.Write("\nChoose an option: ");
                 string userChoice = Console.ReadLine();
@@ -115,6 +116,17 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "5":
+                        Console.Clear();
+                        Console.WriteLine("==============================");
+                        Console.WriteLine("====== CHARACTERS GUIDE ======");
+                        Console.WriteLine("==============================\n");
+
+                        ShowCharactersGuide();
+
+                        Console.Write("Press any key to return to the menu...");
+                        Console.ReadKey();
+                        break;
+                    case "6":
                         Console.WriteLine("Exiting program.\n");
                         Console.Write("Press any key to exit the program...");
                         Console.ReadKey();
@@ -133,7 +145,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
         /// <summary>
         /// Lists every character, and prompts the user to pick one by the number (ID) of the character.
-        /// Keeps repeating and asking the user until a valid number in the given range is entered.
+        /// Keeps repeating and asking the user to input a character ID that exists.
         /// </summary>
         /// <returns>The character the user picked.</returns>
         private Character ChooseCharacter()
@@ -307,6 +319,25 @@ namespace CET2007_Victor_Prevot_Assignment
                 {
                     Console.WriteLine("\nPlease enter (Name/ID), or (Back) to return.\n");
                 }
+            }
+        }
+
+        /// <summary>
+        /// Displays the characters guide. Shows the combat basics (attack, defence and critical hits).
+        /// Lists every character's description of their special ability.
+        /// </summary>
+        private void ShowCharactersGuide()
+        {
+            Console.WriteLine("--- Combat basics ---\n");
+            Console.WriteLine("Normal attack: Attacker's attack - Defender's defence (minimum 1 damage).\n");
+            Console.WriteLine("Defend: Halves the next hit from the enemy and lowers special cooldown by an extra turn.\n");
+            Console.WriteLine("Every normal attack has a 10% chance to be a critical hit (double damage).");
+
+            Console.WriteLine("\n--- Special abilities guide ---\n");
+            foreach (Character c in characters)
+            {
+                Console.WriteLine($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})");
+                Console.WriteLine($"{c.GetCharacterSpecialAbilityDescription()}\n");
             }
         }
     }

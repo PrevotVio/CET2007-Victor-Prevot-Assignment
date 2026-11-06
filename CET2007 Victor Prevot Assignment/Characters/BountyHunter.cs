@@ -44,6 +44,22 @@
         }
 
         /// <summary>
+        /// Gets the description of this bounty hunter's special ability for the Character guide.
+        /// </summary>
+        /// <returns>The Smoke Grenade description for the light side, or the Concussion Grenade description for the dark side.</returns>
+        public override string GetCharacterSpecialAbilityDescription()
+        {
+            if (IsLightSide == true)
+            {
+                return "Smoke Grenade (Light)\nDeploys a thick screen of obscuring gas.\nEnemy attacks have an 80% miss chance on their next action,\ndropping to 40% on the turn after before clearing.\nCooldown: Locked until smoke clears (2 turns)";
+            }
+            else
+            {
+                return "Concussion Grenade (Dark)\nDetonates a localised shockwave dealing 100% damage of a normal attack that rattles the target,\nreducing the damage output of their next attack by 30%.\nCooldown: 3 turns";
+            }
+        }
+
+        /// <summary>
         /// Executes a special ability against the specified enemy, applying different effects based on the side of the Force they're on.
         /// Light side throws a Smoke Grenade (gives the enemy an 80% miss chance during the enemy's next attack, and 40% on the attack after).
         /// Dark side throws a Concussion Grenade (deals normal attack damage and inflicts concussed on the enemy, where being concussed means the enemy does 30% less damage on their next attack). 
