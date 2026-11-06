@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
@@ -20,6 +22,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
         /// <summary>File path to characters save data.</summary>
         private const string CharactersFilePath = "characters.json";
+
         /// <summary>File path to duels save data.</summary>
         private const string DuelsFilePath = "duels.json";
 
@@ -350,21 +353,97 @@ namespace CET2007_Victor_Prevot_Assignment
 
         /// <summary>
         /// Loads the characters from characters.json using the SaveDataManager, and turns each saved record
-        /// into a n actual character with the CharacterFactory, before adding it to the characters list.
+        /// into an actual character with the CharacterFactory, before adding it to the characters list.
+        /// Each record is checked for a valid ID, a name and type, valid stats and no duplicate IDs,
+        /// and the roster must have at least one light side and one dark side character.
+        /// If the file is missing, malformed or contains invalid data, an error message is shown and logged.
         /// </summary>
         /// <returns>True if the characters were loaded successfully, and false if they couldn't be loaded.</returns>
         private bool LoadCharacters()
         {
-            SaveDataManager<CharacterSaveData> saveDataCharacter = new SaveDataManager<CharacterSaveData>(CharactersFilePath);
+            Logger logger = Logger.GetInstance();
 
-            List<CharacterSaveData> loadedCharacters = saveDataCharacter.DataLoad();
+            int lightCharacterCount = 0;
 
-            foreach (CharacterSaveData c in loadedCharacters)
+            int darkCharacterCount = 0;
+
+            try
             {
-                characters.Add(CharacterFactory.CreateCharacter(c.Type, c.ID, c.Name, c.IsLightSide, c.Health, c.Attack, c.Defence));
-            }
+                SaveDataManager<CharacterSaveData> saveDataCharacter = new SaveDataManager<CharacterSaveData>(CharactersFilePath);
 
-            return true;
+                List<CharacterSaveData> loadedCharacters = saveDataCharacter.DataLoad();
+
+                foreach (CharacterSaveData c in loadedCharacters)
+                {
+                    if (c.Name == null || c.Name == "")
+                    {
+                        throw new ArgumentException($"Character with ID {c.ID} is missing a name.");
+                    }
+                    if (c.ID <= 0)
+                    {
+                        throw new ArgumentException($"Character {c.Name} has invalid or missing ID.");
+                    }
+                    if (c.Type == null || c.Type == "")
+                    { 
+                        throw new ArgumentException($"Character with ID {c.ID} is missing a type.");
+                    }
+                    if (c.Health <= 0 || c.Attack <= 0 || c.Defence < 0)
+                    {
+                        throw new ArgumentException($"Character with ID {c.ID} has invalid stats.");
+                    }
+                    if (FindCharacter(c.ID) != null)
+                    {
+                        throw new ArgumentException($"Duplicate character ID {c.ID}.");
+                    }
+
+                    characters.Add(CharacterFactory.CreateCharacter(c.Type, c.ID, c.Name, c.IsLightSide, c.Health, c.Attack, c.Defence));
+
+                    if (c.IsLightSide == true)
+                    {
+                        lightCharacterCount += 1;
+                    }
+                    else
+                    {
+                        darkCharacterCount += 1;
+                    }
+                }
+
+                if (characters.Count == 0)
+                {
+                    throw new ArgumentException("No characters found.");
+                }
+
+                if (lightCharacterCount == 0 || darkCharacterCount == 0)
+                {
+                    throw new ArgumentException("There must be at least one light side and one dark side character.");
+                }
+
+                return true;
+            }
+            catch (FileNotFoundException)
+            {
+                Console.WriteLine($"Error. {CharactersFilePath} was not found.\n");
+                logger.Log($"[ERROR] {CharactersFilePath} was not found.");
+                return false;
+            }
+            catch (JsonException e)
+            {
+                Console.WriteLine($"Error. {CharactersFilePath} is malformed: {e.Message}\n");
+                logger.Log($"[ERROR] {CharactersFilePath} is malformed: {e.Message}");
+                return false;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine($"Error. {CharactersFilePath} contains invalid data: {e.Message}\n");
+                logger.Log($"[ERROR] {CharactersFilePath} contains invalid data: {e.Message}");
+                return false;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Unexpected error loading characters from {CharactersFilePath}: {e.Message}\n");
+                logger.Log($"[ERROR] Unexpected error loading characters from {CharactersFilePath}: {e.Message}");
+                return false;
+            }
         }
     }
 }
