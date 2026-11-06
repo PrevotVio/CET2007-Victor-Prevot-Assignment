@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CET2007_Victor_Prevot_Assignment
 {
@@ -385,7 +381,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <returns>Multi-line string showing character summary.</returns>
         public override string ToString()
         {
-            return $"Character name: {Name}\nSide: {LightOrDarkSide()}\nType: {GetCharacterTypeName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
+            return $"ID: {ID}\nCharacter name: {Name}\nSide: {LightOrDarkSide()}\nType: {GetCharacterTypeName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
         }
     }
 }

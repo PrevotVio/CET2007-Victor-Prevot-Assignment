@@ -138,25 +138,26 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <returns>The character the user picked.</returns>
         private Character ChooseCharacter()
         {
-            for (int i = 0; i < characters.Count; i++)
+            foreach (Character c in characters)
             {
-                Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].GetCharacterTypeName()})");
+                Console.WriteLine($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})");
             }
 
             bool inputIsValid = false;
-            int userInput = 0;
-            
+            Character character = null;
+
             while (!inputIsValid)
             {
-                Console.Write("\nChoose your character: ");
+                Console.Write("\nChoose your character by ID: ");
 
                 try
                 {
-                    userInput = int.Parse(Console.ReadLine());
+                    int userInput = int.Parse(Console.ReadLine());
+                    character = FindCharacter(userInput);
 
-                    if (userInput < 1 || userInput > characters.Count)
+                    if (character == null)
                     {
-                        Console.WriteLine($"\nChosen character must be between 1 and {characters.Count}.");
+                        Console.WriteLine($"\nNo character with ID {userInput}.");
                     }
                     else
                     {
@@ -165,7 +166,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 }
                 catch (FormatException)
                 {
-                    Console.WriteLine("\nPlease enter a number.");
+                    Console.WriteLine("\nPlease enter an ID number.");
                 }
                 catch (Exception e)
                 {
@@ -173,7 +174,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 }
             }
 
-            return characters[userInput - 1];
+            return character;
         }
 
         /// <summary>
