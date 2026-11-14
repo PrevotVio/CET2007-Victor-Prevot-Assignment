@@ -106,7 +106,13 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "3":
-                        Console.WriteLine("Sorting characters...\n");
+                        Console.Clear();
+                        Console.WriteLine("====================================");
+                        Console.WriteLine("====== CHARACTER SORTING MENU ======");
+                        Console.WriteLine("====================================\n");
+                        
+                        SortCharacters();
+                        
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         break;
@@ -329,6 +335,99 @@ namespace CET2007_Victor_Prevot_Assignment
                 {
                     Console.WriteLine("\nPlease enter (Name/ID), or (Back) to return.\n");
                 }
+            }
+        }
+
+        /// <summary>
+        /// Sorts a list of characters by the chosen stat, from highest to lowest, using insertion sort.
+        /// Insertion sort is O(n²), chosen since it suits small lists like the character roster.
+        /// </summary>
+        /// <param name="list">List of characters to sort.</param>
+        /// <param name="stat">The stat to sort by: "health", "attack" or "defence".</param>
+        private void InsertionSort(List<Character> list, string stat)
+        {
+            for (int i = 1; i < list.Count; i++)
+            {
+                Character key = list[i];
+                int j = i - 1;
+                
+                while (j >= 0 && GetSortValue(list[j], stat) < GetSortValue(key, stat))
+                {
+                    list[j + 1] = list[j];
+                    j--;
+                }
+
+                list[j + 1] = key;
+            } 
+        }
+
+        /// <summary>
+        /// Displays the sort menu and asks the user which stat to sort the characters by (health, attack or defence), or to go back to the main menu.
+        /// Sorts a copy of the characters list so that the original roster is unchanged,
+        /// and shows each character's rank, name, ID and stat, from highest to lowest.
+        /// Loops until the right choice is entered.
+        /// </summary>
+        private void SortCharacters()
+        {
+            bool menuIsRunning = true;
+            string userInput;
+            
+            while (menuIsRunning)
+            {
+                Console.Write("Sort characters by (Health/Attack/Defence), or (Back) to return: ");
+
+                userInput = Console.ReadLine().ToLower().Trim();
+
+                if (userInput == "health" || userInput == "attack" || userInput == "defence")
+                {
+                    List<Character> sortedCharacters = new List<Character>(characters);
+                    
+                    InsertionSort(sortedCharacters, userInput);
+
+                    Console.WriteLine($"\nCharacters sorted by {userInput} (highest first):\n");
+                    int i = 1;
+                    
+                    foreach (Character c in sortedCharacters)
+                    {
+                        int stat = GetSortValue(c, userInput);
+                        Console.WriteLine($"{i}. {c.Name} (ID {c.ID}): {stat}");
+                        i++;
+                    }
+
+                    Console.WriteLine();
+                    menuIsRunning = false;
+                }
+                else if (userInput == "back")
+                {
+                    Console.WriteLine();
+                    menuIsRunning = false;
+                }
+                else
+                {
+                    Console.WriteLine("\nPlease enter (Health/Attack/Defence), or (Back) to return.\n");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets the value of the chosen stat from a character, so the sort can compare any stat by only using one method.
+        /// </summary>
+        /// <param name="character">Character to read the stat from.</param>
+        /// <param name="stat">The stat to read: "health", "attack" or "defence".</param>
+        /// <returns>Character's max health, attack or defence stat.</returns>
+        /// <exception cref="ArgumentException">Thrown when the stat name isn't "health", "attack" or "defence".</exception>
+        private int GetSortValue(Character character, string stat)
+        {
+            switch (stat)
+            {
+                case "health":
+                    return character.MaxHealth;
+                case "attack":
+                    return character.Attack;
+                case "defence":
+                    return character.Defence;
+                default:
+                    throw new ArgumentException($"Unknown stat: {stat}.");
             }
         }
 
