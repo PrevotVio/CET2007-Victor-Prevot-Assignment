@@ -79,8 +79,8 @@ namespace CET2007_Victor_Prevot_Assignment
                         playerCharacter = ChooseCharacter();
                         enemyCharacter = ChooseEnemy(playerCharacter);
 
-                        Console.WriteLine($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n");
-                        Console.WriteLine($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterTypeName()})\n");
+                        ConsoleColour.SwitchConsoleColour($"\nYou chose {playerCharacter.Name} ({playerCharacter.GetCharacterTypeName()})\n", playerCharacter.GetSideColour());
+                        ConsoleColour.SwitchConsoleColour($"Your opponent is {enemyCharacter.Name} ({enemyCharacter.GetCharacterTypeName()})\n", enemyCharacter.GetSideColour());
 
                         Console.Write("Press any key to start the duel...");
                         Console.ReadKey();
@@ -90,8 +90,8 @@ namespace CET2007_Victor_Prevot_Assignment
                         duel.Register(duelLog);
                         duel.Run();
 
-                        playerCharacter.ResetCharacterForNextBattle();
-                        enemyCharacter.ResetCharacterForNextBattle();
+                        playerCharacter.ResetCharacterForNextDuel();
+                        enemyCharacter.ResetCharacterForNextDuel();
 
                         break;
                     case "2":
@@ -124,7 +124,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
                         foreach (Character c in characters)
                         {
-                            Console.WriteLine(c);
+                            ConsoleColour.SwitchConsoleColour(c.ToString(), c.GetSideColour());
                             Console.WriteLine();
                         }
 
@@ -151,7 +151,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
                         break;
                     default:
-                        Console.WriteLine("Invalid choice.\n");
+                        ConsoleColour.SwitchConsoleColour("Invalid choice.\n", ConsoleColor.DarkRed);
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
                         break;
@@ -168,7 +168,7 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             foreach (Character c in characters)
             {
-                Console.WriteLine($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})");
+                ConsoleColour.SwitchConsoleColour($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})",  c.GetSideColour());
             }
 
             bool inputIsValid = false;
@@ -185,7 +185,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
                     if (character == null)
                     {
-                        Console.WriteLine($"\nNo character with ID {userInput}.");
+                        ConsoleColour.SwitchConsoleColour($"\nNo character with ID {userInput}.", ConsoleColor.DarkRed);
                     }
                     else
                     {
@@ -194,11 +194,11 @@ namespace CET2007_Victor_Prevot_Assignment
                 }
                 catch (FormatException)
                 {
-                    Console.WriteLine("\nPlease enter an ID number.");
+                    ConsoleColour.SwitchConsoleColour("\nPlease enter an ID number.", ConsoleColor.DarkRed);
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine($"Unexpected error. Reason: {e.Message}");
+                    ConsoleColour.SwitchConsoleColour($"Unexpected error. Reason: {e.Message}", ConsoleColor.DarkRed);
                 }
             }
 
@@ -287,7 +287,7 @@ namespace CET2007_Victor_Prevot_Assignment
                     if (foundCharacter != null)
                     {
                         Console.WriteLine("\n--- Character found! ---");
-                        Console.WriteLine($"\n{foundCharacter}\n");
+                        ConsoleColour.SwitchConsoleColour($"\n{foundCharacter}\n", foundCharacter.GetSideColour());
                     }
                     else
                     {
@@ -308,7 +308,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         if (foundCharacter != null)
                         {
                             Console.WriteLine("\n--- Character found! ---");
-                            Console.WriteLine($"\n{foundCharacter}\n");
+                            ConsoleColour.SwitchConsoleColour($"\n{foundCharacter}\n", foundCharacter.GetSideColour());
                         }
                         else
                         {
@@ -319,11 +319,11 @@ namespace CET2007_Victor_Prevot_Assignment
                     }
                     catch (FormatException)
                     {
-                        Console.WriteLine("\nPlease enter a number.\n");
+                        ConsoleColour.SwitchConsoleColour("\nPlease enter a number.\n", ConsoleColor.DarkRed);
                     }
                     catch (Exception e)
                     {
-                        Console.WriteLine($"\nUnexpected error. Reason: {e.Message}\n");
+                        ConsoleColour.SwitchConsoleColour($"\nUnexpected error. Reason: {e.Message}\n", ConsoleColor.DarkRed);
                     }
                 }
                 else if (userInput == "back")
@@ -333,7 +333,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 }
                 else
                 {
-                    Console.WriteLine("\nPlease enter (Name/ID), or (Back) to return.\n");
+                    ConsoleColour.SwitchConsoleColour("\nPlease enter (Name/ID), or (Back) to return.\n", ConsoleColor.DarkRed);
                 }
             }
         }
@@ -390,7 +390,7 @@ namespace CET2007_Victor_Prevot_Assignment
                     foreach (Character c in sortedCharacters)
                     {
                         int stat = GetSortValue(c, userInput);
-                        Console.WriteLine($"{i}. {c.Name} (ID {c.ID}): {stat}");
+                        ConsoleColour.SwitchConsoleColour($"{i}. {c.Name} (ID {c.ID}): {stat}", c.GetSideColour());
                         i++;
                     }
 
@@ -404,7 +404,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 }
                 else
                 {
-                    Console.WriteLine("\nPlease enter (Health/Attack/Defence), or (Back) to return.\n");
+                    ConsoleColour.SwitchConsoleColour("\nPlease enter (Health/Attack/Defence), or (Back) to return.\n", ConsoleColor.DarkRed);
                 }
             }
         }
@@ -445,7 +445,7 @@ namespace CET2007_Victor_Prevot_Assignment
             Console.WriteLine("\n--- Special abilities guide ---\n");
             foreach (Character c in characters)
             {
-                Console.WriteLine($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})");
+                ConsoleColour.SwitchConsoleColour($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})",  c.GetSideColour());
                 Console.WriteLine($"{c.GetCharacterSpecialAbilityDescription()}\n");
             }
         }
@@ -521,25 +521,25 @@ namespace CET2007_Victor_Prevot_Assignment
             }
             catch (FileNotFoundException)
             {
-                Console.WriteLine($"Error. {CharactersFilePath} was not found.\n");
+                ConsoleColour.SwitchConsoleColour($"Error. {CharactersFilePath} was not found.\n", ConsoleColor.DarkRed);
                 logger.Log($"[ERROR] {CharactersFilePath} was not found.");
                 return false;
             }
             catch (JsonException e)
             {
-                Console.WriteLine($"Error. {CharactersFilePath} is malformed: {e.Message}\n");
+                ConsoleColour.SwitchConsoleColour($"Error. {CharactersFilePath} is malformed: {e.Message}\n", ConsoleColor.DarkRed);
                 logger.Log($"[ERROR] {CharactersFilePath} is malformed: {e.Message}");
                 return false;
             }
             catch (ArgumentException e)
             {
-                Console.WriteLine($"Error. {CharactersFilePath} contains invalid data: {e.Message}\n");
+                ConsoleColour.SwitchConsoleColour($"Error. {CharactersFilePath} contains invalid data: {e.Message}\n", ConsoleColor.DarkRed);
                 logger.Log($"[ERROR] {CharactersFilePath} contains invalid data: {e.Message}");
                 return false;
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Unexpected error loading characters from {CharactersFilePath}: {e.Message}\n");
+                ConsoleColour.SwitchConsoleColour($"Unexpected error loading characters from {CharactersFilePath}: {e.Message}\n", ConsoleColor.DarkRed);
                 logger.Log($"[ERROR] Unexpected error loading characters from {CharactersFilePath}: {e.Message}");
                 return false;
             }

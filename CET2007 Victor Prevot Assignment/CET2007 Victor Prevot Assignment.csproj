@@ -76,6 +76,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ConsoleColour\ConsoleColour.cs" />
     <Compile Include="Patterns\CharacterFactory.cs" />
     <Compile Include="Observer\DuelLogObserver.cs" />
     <Compile Include="Exceptions\FullHealthException.cs" />

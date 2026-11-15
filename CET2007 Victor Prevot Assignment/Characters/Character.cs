@@ -300,7 +300,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <summary>
         /// Resets the character for a new duel. Restores health back to MaxHealth and clears all status effects and cooldowns.
         /// </summary>
-        public void ResetCharacterForNextBattle()
+        public void ResetCharacterForNextDuel()
         {
             Health = MaxHealth;
             IsDefending = false;
@@ -329,6 +329,22 @@ namespace CET2007_Victor_Prevot_Assignment
             }
 
             return characterSide;
+        }
+
+        /// <summary>
+        /// Gets the character's faction colour as an appropriate ConsoleColor.
+        /// </summary>
+        /// <returns>Cyan console colour if on the light side, otherwise Red.</returns>
+        public ConsoleColor GetSideColour()
+        {
+            if (IsLightSide == true)
+            {
+                return ConsoleColor.Cyan;
+            }
+            else
+            {
+                return ConsoleColor.Red;
+            }
         }
 
         /// <summary>
@@ -388,7 +404,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <returns>Multi-line string showing character summary.</returns>
         public override string ToString()
         {
-            return $"ID: {ID}\nCharacter name: {Name}\nSide: {LightOrDarkSide()}\nType: {GetCharacterTypeName()}\nCurrent health: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
+            return $"ID: {ID}\nCharacter name: {Name}\nSide: {LightOrDarkSide()}\nType: {GetCharacterTypeName()}\nHealth: {Health}/{MaxHealth}\nAttack: {Attack}\nDefence: {Defence}";
         }
     }
 }

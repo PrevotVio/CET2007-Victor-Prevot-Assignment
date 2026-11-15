@@ -79,8 +79,8 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine("====== DUEL ======");
                 Console.WriteLine("==================\n");
 
-                Console.WriteLine($"{PlayerCharacter.Name}: {PlayerCharacter.Health}/{PlayerCharacter.MaxHealth} HP\n");
-                Console.WriteLine($"{EnemyCharacter.Name}: {EnemyCharacter.Health}/{EnemyCharacter.MaxHealth} HP\n");
+                ConsoleColour.SwitchConsoleColour($"{PlayerCharacter.Name}: {PlayerCharacter.Health}/{PlayerCharacter.MaxHealth} HP\n", PlayerCharacter.GetSideColour());
+                ConsoleColour.SwitchConsoleColour($"{EnemyCharacter.Name}: {EnemyCharacter.Health}/{EnemyCharacter.MaxHealth} HP\n", EnemyCharacter.GetSideColour());
 
                 Console.WriteLine("1. Attack");
                 Console.WriteLine("2. Defend");
@@ -98,17 +98,19 @@ namespace CET2007_Victor_Prevot_Assignment
                         DisplayRoundNumber(roundNumber);
                         int attackDamage = PlayerCharacter.NormalAttack(EnemyCharacter);
                         string attackMessage;
+                        ConsoleColor attackColour = PlayerCharacter.GetSideColour();
 
                         if (PlayerCharacter.LastAttackCriticalHit)
                         {
                             attackMessage = $"CRITICAL HIT! {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!";
+                            attackColour = ConsoleColor.Yellow;
                         }
                         else
                         {
                             attackMessage = $"{PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!";
                         }
 
-                        Console.WriteLine($"[PLAYER] {attackMessage}\n");
+                        ConsoleColour.SwitchConsoleColour($"[PLAYER] {attackMessage}\n", attackColour);
                         Broadcast(attackMessage);
 
                         if (!EnemyCharacter.IsDefeated())
@@ -127,7 +129,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         PlayerCharacter.Defend();
                         string defendMessage = $"{PlayerCharacter.Name} defends themselves!";
 
-                        Console.WriteLine($"[PLAYER] {defendMessage}\n");
+                        ConsoleColour.SwitchConsoleColour($"[PLAYER] {defendMessage}\n", PlayerCharacter.GetSideColour());
                         Broadcast(defendMessage);
 
                         EnemyTurn();
@@ -143,7 +145,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         {
                             string abilityMessage = PlayerCharacter.UseSpecialAbility(EnemyCharacter);
                             DisplayRoundNumber(roundNumber);
-                            Console.WriteLine($"[PLAYER] {abilityMessage}\n");
+                            ConsoleColour.SwitchConsoleColour($"[PLAYER] {abilityMessage}\n", PlayerCharacter.GetSideColour());
                             Broadcast(abilityMessage);
 
                             if (!EnemyCharacter.IsDefeated())
@@ -156,20 +158,20 @@ namespace CET2007_Victor_Prevot_Assignment
                         }
                         catch (SpecialAbilityOnCooldownException e)
                         {
-                            Console.WriteLine($"{e.Message}\n");
+                            ConsoleColour.SwitchConsoleColour($"{e.Message}\n", ConsoleColor.DarkRed);
                         }
                         catch (FullHealthException e)
                         {
-                            Console.WriteLine($"{e.Message}\n");
+                            ConsoleColour.SwitchConsoleColour($"{e.Message}\n", ConsoleColor.DarkRed);
                         }
                         
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
                     case "4":
-                        Console.WriteLine(PlayerCharacter);
+                        ConsoleColour.SwitchConsoleColour(PlayerCharacter.ToString(), PlayerCharacter.GetSideColour());
                         Console.WriteLine();
-                        Console.WriteLine(EnemyCharacter);
+                        ConsoleColour.SwitchConsoleColour(EnemyCharacter.ToString(), EnemyCharacter.GetSideColour());
                         Console.WriteLine();
 
                         Console.Write("Press any key to continue...");
@@ -184,7 +186,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         isRunning = false;
                         break;
                     default:
-                        Console.WriteLine("Invalid choice.\n");
+                        ConsoleColour.SwitchConsoleColour("Invalid choice.\n", ConsoleColor.DarkRed);
                         Console.Write("Press any key to continue...");
                         Console.ReadKey();
                         break;
@@ -193,7 +195,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 if (EnemyCharacter.IsDefeated())
                 {
                     DuelOverScreen();
-                    Console.WriteLine($"{PlayerCharacter.Name} wins the duel. The {PlayerCharacter.LightOrDarkSide()} Side prevails! You win!\n");
+                    ConsoleColour.SwitchConsoleColour($"{PlayerCharacter.Name} wins the duel. The {PlayerCharacter.LightOrDarkSide()} Side prevails! You win!\n", ConsoleColor.Green);
                     Broadcast($"Duel ended: {PlayerCharacter.Name} defeats {EnemyCharacter.Name}.");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
@@ -202,7 +204,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 else if (PlayerCharacter.IsDefeated())
                 {
                     DuelOverScreen();
-                    Console.WriteLine($"{EnemyCharacter.Name} wins the duel. The {EnemyCharacter.LightOrDarkSide()} Side prevails! You lose!\n");
+                    ConsoleColour.SwitchConsoleColour($"{EnemyCharacter.Name} wins the duel. The {EnemyCharacter.LightOrDarkSide()} Side prevails! You lose!\n", ConsoleColor.Red);
                     Broadcast($"Duel ended: {EnemyCharacter.Name} defeats {PlayerCharacter.Name}.");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
@@ -221,8 +223,9 @@ namespace CET2007_Victor_Prevot_Assignment
             {
                 int burnDamage = EnemyCharacter.TakeLightningBurnDamage();
                 string burnMessage = $"{EnemyCharacter.Name} burns for {burnDamage} damage!";
+                ConsoleColor burnColour = EnemyCharacter.GetSideColour();
                 
-                Console.WriteLine($"[ENEMY]  {burnMessage}\n");
+                ConsoleColour.SwitchConsoleColour($"[ENEMY]  {burnMessage}\n", burnColour);
                 Broadcast(burnMessage);
 
                 if (EnemyCharacter.IsDefeated())
@@ -234,6 +237,7 @@ namespace CET2007_Victor_Prevot_Assignment
             bool enemyWasConcussed = EnemyCharacter.IsConcussed;
             int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
             string enemyAttackMessage;
+            ConsoleColor attackColour = EnemyCharacter.GetSideColour();
 
             if (EnemyCharacter.LastAttackMissed)
             {
@@ -242,6 +246,7 @@ namespace CET2007_Victor_Prevot_Assignment
             else if (EnemyCharacter.LastAttackCriticalHit)
             {
                 enemyAttackMessage = $"CRITICAL HIT! {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!";
+                attackColour = ConsoleColor.Yellow;
             }
             else if (enemyWasConcussed)
             {
@@ -251,8 +256,8 @@ namespace CET2007_Victor_Prevot_Assignment
             {
                 enemyAttackMessage = $"{EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!";
             }
-
-            Console.WriteLine($"[ENEMY]  {enemyAttackMessage}\n");
+            
+            ConsoleColour.SwitchConsoleColour($"[ENEMY]  {enemyAttackMessage}\n", attackColour);
             Broadcast(enemyAttackMessage);
         }
 
@@ -276,8 +281,8 @@ namespace CET2007_Victor_Prevot_Assignment
             Console.WriteLine("=======================");
             Console.WriteLine("====== DUEL OVER ======");
             Console.WriteLine("=======================\n");
-            Console.WriteLine($"{PlayerCharacter.Name}: {PlayerCharacter.Health}/{PlayerCharacter.MaxHealth} HP\n");
-            Console.WriteLine($"{EnemyCharacter.Name}: {EnemyCharacter.Health}/{EnemyCharacter.MaxHealth} HP\n");
+            ConsoleColour.SwitchConsoleColour($"{PlayerCharacter.Name}: {PlayerCharacter.Health}/{PlayerCharacter.MaxHealth} HP\n", PlayerCharacter.GetSideColour());
+            ConsoleColour.SwitchConsoleColour($"{EnemyCharacter.Name}: {EnemyCharacter.Health}/{EnemyCharacter.MaxHealth} HP\n", EnemyCharacter.GetSideColour());
         }
     }
 }

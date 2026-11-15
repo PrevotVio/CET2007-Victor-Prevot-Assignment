@@ -44,11 +44,11 @@ namespace CET2007_Victor_Prevot_Assignment
             }
             catch (IOException e)
             {
-                Console.WriteLine($"Logging failed. Reason: {e.Message}");
+                ConsoleColour.SwitchConsoleColour($"Logging failed. Reason: {e.Message}", ConsoleColor.DarkRed);
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Unexpected error. Reason: {e.Message}");
+                ConsoleColour.SwitchConsoleColour($"Unexpected error. Reason: {e.Message}", ConsoleColor.DarkRed);
             }
             finally
             {
