@@ -14,7 +14,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <summary>Result of the duel.</summary>
         public string DuelResult { get; set; }
         /// <summary>How many rounds the duel lasted.</summary>
-        public int RoundsNumber { get; set; }
+        public int RoundsPlayed { get; set; }
         /// <summary>Date and time of when the duel finished.</summary>
         public DateTime Date { get; set; }
     }

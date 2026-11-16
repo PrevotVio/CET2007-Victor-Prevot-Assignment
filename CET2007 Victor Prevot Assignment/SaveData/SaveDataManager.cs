@@ -27,28 +27,20 @@ namespace CET2007_Victor_Prevot_Assignment
         }
 
         /// <summary>
-        /// Saves the list to the JSON file, and overwrites what was there before. Errors are logged instead of exiting the program.
+        /// Saves the list to the JSON file, and overwrites what was there before.
+        /// Errors are not caught here, so that we can deal with errors gracefully.
+        /// In the game class, upon being called, shows an error message if the file can't be saved,
+        /// and the game carries on.
         /// </summary>
         /// <param name="items">The data to save.</param>
         public void DataSave(List<T> items)
         {
-            try
-            {
-                JsonSerializerOptions options = new JsonSerializerOptions();
-                options.WriteIndented = true;
+            JsonSerializerOptions options = new JsonSerializerOptions();
+            options.WriteIndented = true;
 
-                string json = JsonSerializer.Serialize(items, options);
-                File.WriteAllText(filePath, json);
-                logger.Log($"Saved {items.Count} records to {filePath}.");
-            }
-            catch (IOException e)
-            {
-                logger.Log($"[ERROR] Could not save to {filePath}: {e.Message}");
-            }
-            catch (Exception e)
-            {
-                logger.Log($"[ERROR] Error saving data: {e.Message}");
-            }
+            string jsonData = JsonSerializer.Serialize(items, options);
+            File.WriteAllText(filePath, jsonData);
+            logger.Log($"Saved {items.Count} records to {filePath}.");
         }
 
         /// <summary>

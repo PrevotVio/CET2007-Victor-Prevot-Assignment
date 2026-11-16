@@ -126,7 +126,7 @@ namespace CET2007_Victor_Prevot_Assignment
                 throw new ArgumentException("Damage cannot be negative.");
             }
 
-            if (IsDefending == true)
+            if (IsDefending)
             {
                 damageAmount = damageAmount / 2;
                 IsDefending = false;
@@ -319,7 +319,7 @@ namespace CET2007_Victor_Prevot_Assignment
         {
             string characterSide;
 
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 characterSide = "Light";
             }
@@ -337,7 +337,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <returns>Cyan console colour if on the light side, otherwise Red.</returns>
         public ConsoleColor GetSideColour()
         {
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 return ConsoleColor.Cyan;
             }

@@ -13,17 +13,27 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <summary>
         /// The character that is controlled by the player.
         /// </summary>
-        private Character PlayerCharacter;
+        private Character playerCharacter;
 
         /// <summary>
         /// The CPU controlled character (the enemy).
         /// </summary>
-        private Character EnemyCharacter;
+        private Character enemyCharacter;
 
         /// <summary>
         /// The observers that receive every duel event.
         /// </summary>
-        private List<IObserver> Observers;
+        private List<IObserver> observers;
+        
+        /// <summary>
+        /// Result of the duel to save into the duels.json record.
+        /// </summary>
+        public string DuelResult { get; private set; }
+        
+        /// <summary>
+        /// Total rounds played to save into the duels.json record.
+        /// </summary>
+        public int RoundsPlayed { get; private set; }
 
         /// <summary>
         /// Creates a new duel between the two characters.
@@ -32,9 +42,9 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <param name="enemyCharacter">The CPU controlled character (the enemy).</param>
         public Duel(Character playerCharacter, Character enemyCharacter)
         {
-            PlayerCharacter = playerCharacter;
-            EnemyCharacter = enemyCharacter;
-            Observers = new List<IObserver>();
+            this.playerCharacter = playerCharacter;
+            this.enemyCharacter = enemyCharacter;
+            observers = new List<IObserver>();
         }
 
         /// <summary>
@@ -43,7 +53,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <param name="observer">The observer to add.</param>
         public void Register(IObserver observer)
         {
-            Observers.Add(observer);
+            observers.Add(observer);
             Logger.GetInstance().Log($"{observer.Name} registered.");
         }
 
@@ -53,7 +63,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <param name="message">Description of the duel event.</param>
         private void Broadcast(string message)
         {
-            foreach (IObserver observer in Observers)
+            foreach (IObserver observer in observers)
             {
                 observer.Update(message);
             }
@@ -62,25 +72,25 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <summary>
         /// Starts the duel and shows the duel menu during each round.
         /// Every time the player chooses an action, it's performed and followed by the enemy's turn.
-        /// The duel then ends when one of the characters is defeated
-        /// or if the player quits, and then the result is shown and broadcast.
+        /// The duel then ends when one of the characters is defeated or if the player quits,
+        /// and then the result is shown, broadcast, and stored in DuelResult and RoundsPlayed.
         /// </summary>
         public void Run()
         {
-            bool isRunning = true;
+            bool duelIsRunning = true;
             int roundNumber = 1;
 
-            Broadcast($"Duel started: {PlayerCharacter.Name} vs {EnemyCharacter.Name}");
+            Broadcast($"Duel started: {playerCharacter.Name} vs {enemyCharacter.Name}");
 
-            while (isRunning)
+            while (duelIsRunning)
             {
                 Console.Clear();
                 Console.WriteLine("==================");
                 Console.WriteLine("====== DUEL ======");
                 Console.WriteLine("==================\n");
 
-                ConsoleColour.SwitchConsoleColour($"{PlayerCharacter.Name}: {PlayerCharacter.Health}/{PlayerCharacter.MaxHealth} HP\n", PlayerCharacter.GetSideColour());
-                ConsoleColour.SwitchConsoleColour($"{EnemyCharacter.Name}: {EnemyCharacter.Health}/{EnemyCharacter.MaxHealth} HP\n", EnemyCharacter.GetSideColour());
+                ConsoleColour.SwitchConsoleColour($"{playerCharacter.Name}: {playerCharacter.Health}/{playerCharacter.MaxHealth} HP\n", playerCharacter.GetSideColour());
+                ConsoleColour.SwitchConsoleColour($"{enemyCharacter.Name}: {enemyCharacter.Health}/{enemyCharacter.MaxHealth} HP\n", enemyCharacter.GetSideColour());
 
                 Console.WriteLine("1. Attack");
                 Console.WriteLine("2. Defend");
@@ -96,29 +106,29 @@ namespace CET2007_Victor_Prevot_Assignment
                 {
                     case "1":
                         DisplayRoundNumber(roundNumber);
-                        int attackDamage = PlayerCharacter.NormalAttack(EnemyCharacter);
+                        int attackDamage = playerCharacter.NormalAttack(enemyCharacter);
                         string attackMessage;
-                        ConsoleColor attackColour = PlayerCharacter.GetSideColour();
+                        ConsoleColor attackColour = playerCharacter.GetSideColour();
 
-                        if (PlayerCharacter.LastAttackCriticalHit)
+                        if (playerCharacter.LastAttackCriticalHit)
                         {
-                            attackMessage = $"CRITICAL HIT! {PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!";
+                            attackMessage = $"CRITICAL HIT! {playerCharacter.Name} hits {enemyCharacter.Name} for {attackDamage} damage!";
                             attackColour = ConsoleColor.Yellow;
                         }
                         else
                         {
-                            attackMessage = $"{PlayerCharacter.Name} hits {EnemyCharacter.Name} for {attackDamage} damage!";
+                            attackMessage = $"{playerCharacter.Name} hits {enemyCharacter.Name} for {attackDamage} damage!";
                         }
 
                         ConsoleColour.SwitchConsoleColour($"[PLAYER] {attackMessage}\n", attackColour);
                         Broadcast(attackMessage);
 
-                        if (!EnemyCharacter.IsDefeated())
+                        if (!enemyCharacter.IsDefeated())
                         {
                             EnemyTurn();
                         }
 
-                        PlayerCharacter.ReduceSpecialAbilityCooldown();
+                        playerCharacter.ReduceSpecialAbilityCooldown();
                         roundNumber += 1;
 
                         Console.Write("Press any key to continue...");
@@ -126,15 +136,15 @@ namespace CET2007_Victor_Prevot_Assignment
                         break;
                     case "2":
                         DisplayRoundNumber(roundNumber);
-                        PlayerCharacter.Defend();
-                        string defendMessage = $"{PlayerCharacter.Name} defends themselves!";
+                        playerCharacter.Defend();
+                        string defendMessage = $"{playerCharacter.Name} defends themselves!";
 
-                        ConsoleColour.SwitchConsoleColour($"[PLAYER] {defendMessage}\n", PlayerCharacter.GetSideColour());
+                        ConsoleColour.SwitchConsoleColour($"[PLAYER] {defendMessage}\n", playerCharacter.GetSideColour());
                         Broadcast(defendMessage);
 
                         EnemyTurn();
 
-                        PlayerCharacter.ReduceSpecialAbilityCooldown();
+                        playerCharacter.ReduceSpecialAbilityCooldown();
                         roundNumber += 1;
 
                         Console.Write("Press any key to continue...");
@@ -143,17 +153,17 @@ namespace CET2007_Victor_Prevot_Assignment
                     case "3":
                         try
                         {
-                            string abilityMessage = PlayerCharacter.UseSpecialAbility(EnemyCharacter);
+                            string abilityMessage = playerCharacter.UseSpecialAbility(enemyCharacter);
                             DisplayRoundNumber(roundNumber);
-                            ConsoleColour.SwitchConsoleColour($"[PLAYER] {abilityMessage}\n", PlayerCharacter.GetSideColour());
+                            ConsoleColour.SwitchConsoleColour($"[PLAYER] {abilityMessage}\n", playerCharacter.GetSideColour());
                             Broadcast(abilityMessage);
 
-                            if (!EnemyCharacter.IsDefeated())
+                            if (!enemyCharacter.IsDefeated())
                             {
                                 EnemyTurn();
                             }
 
-                            PlayerCharacter.ReduceSpecialAbilityCooldown();
+                            playerCharacter.ReduceSpecialAbilityCooldown();
                             roundNumber += 1;
                         }
                         catch (SpecialAbilityOnCooldownException e)
@@ -169,9 +179,9 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "4":
-                        ConsoleColour.SwitchConsoleColour(PlayerCharacter.ToString(), PlayerCharacter.GetSideColour());
+                        ConsoleColour.SwitchConsoleColour(playerCharacter.ToString(), playerCharacter.GetSideColour());
                         Console.WriteLine();
-                        ConsoleColour.SwitchConsoleColour(EnemyCharacter.ToString(), EnemyCharacter.GetSideColour());
+                        ConsoleColour.SwitchConsoleColour(enemyCharacter.ToString(), enemyCharacter.GetSideColour());
                         Console.WriteLine();
 
                         Console.Write("Press any key to continue...");
@@ -179,11 +189,13 @@ namespace CET2007_Victor_Prevot_Assignment
                         break;
                     case "5":
                         Console.WriteLine("Quitting the duel.\n");
-                        Broadcast($"Player ({PlayerCharacter.Name}) quit the duel.");
+                        Broadcast($"Player ({playerCharacter.Name}) quit the duel.");
 
                         Console.Write("Press any key to return to the menu...");
                         Console.ReadKey();
-                        isRunning = false;
+                        DuelResult = "Player quit";
+                        RoundsPlayed = roundNumber - 1;
+                        duelIsRunning = false;
                         break;
                     default:
                         ConsoleColour.SwitchConsoleColour("Invalid choice.\n", ConsoleColor.DarkRed);
@@ -192,23 +204,27 @@ namespace CET2007_Victor_Prevot_Assignment
                         break;
                 }
 
-                if (EnemyCharacter.IsDefeated())
+                if (enemyCharacter.IsDefeated())
                 {
                     DuelOverScreen();
-                    ConsoleColour.SwitchConsoleColour($"{PlayerCharacter.Name} wins the duel. The {PlayerCharacter.LightOrDarkSide()} Side prevails! You win!\n", ConsoleColor.Green);
-                    Broadcast($"Duel ended: {PlayerCharacter.Name} defeats {EnemyCharacter.Name}.");
+                    ConsoleColour.SwitchConsoleColour($"{playerCharacter.Name} wins the duel. The {playerCharacter.LightOrDarkSide()} Side prevails! You win!\n", ConsoleColor.Green);
+                    Broadcast($"Duel ended: {playerCharacter.Name} defeats {enemyCharacter.Name}.");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
-                    isRunning = false;
+                    DuelResult = "Player won";
+                    RoundsPlayed = roundNumber - 1;
+                    duelIsRunning = false;
                 }
-                else if (PlayerCharacter.IsDefeated())
+                else if (playerCharacter.IsDefeated())
                 {
                     DuelOverScreen();
-                    ConsoleColour.SwitchConsoleColour($"{EnemyCharacter.Name} wins the duel. The {EnemyCharacter.LightOrDarkSide()} Side prevails! You lose!\n", ConsoleColor.Red);
-                    Broadcast($"Duel ended: {EnemyCharacter.Name} defeats {PlayerCharacter.Name}.");
+                    ConsoleColour.SwitchConsoleColour($"{enemyCharacter.Name} wins the duel. The {enemyCharacter.LightOrDarkSide()} Side prevails! You lose!\n", ConsoleColor.Red);
+                    Broadcast($"Duel ended: {enemyCharacter.Name} defeats {playerCharacter.Name}.");
                     Console.Write("Press any key to continue...");
                     Console.ReadKey();
-                    isRunning = false;
+                    DuelResult = "Enemy won";
+                    RoundsPlayed = roundNumber - 1;
+                    duelIsRunning = false;
                 }
             }
         }
@@ -219,42 +235,42 @@ namespace CET2007_Victor_Prevot_Assignment
         /// </summary>
         private void EnemyTurn()
         {
-            if (EnemyCharacter.BurnDamage > 0)
+            if (enemyCharacter.BurnDamage > 0)
             {
-                int burnDamage = EnemyCharacter.TakeLightningBurnDamage();
-                string burnMessage = $"{EnemyCharacter.Name} burns for {burnDamage} damage!";
-                ConsoleColor burnColour = EnemyCharacter.GetSideColour();
+                int burnDamage = enemyCharacter.TakeLightningBurnDamage();
+                string burnMessage = $"{enemyCharacter.Name} burns for {burnDamage} damage!";
+                ConsoleColor burnColour = enemyCharacter.GetSideColour();
                 
                 ConsoleColour.SwitchConsoleColour($"[ENEMY]  {burnMessage}\n", burnColour);
                 Broadcast(burnMessage);
 
-                if (EnemyCharacter.IsDefeated())
+                if (enemyCharacter.IsDefeated())
                 {
                     return;
                 }
             }
 
-            bool enemyWasConcussed = EnemyCharacter.IsConcussed;
-            int attackDamage = EnemyCharacter.NormalAttack(PlayerCharacter);
+            bool enemyWasConcussed = enemyCharacter.IsConcussed;
+            int attackDamage = enemyCharacter.NormalAttack(playerCharacter);
             string enemyAttackMessage;
-            ConsoleColor attackColour = EnemyCharacter.GetSideColour();
+            ConsoleColor attackColour = enemyCharacter.GetSideColour();
 
-            if (EnemyCharacter.LastAttackMissed)
+            if (enemyCharacter.LastAttackMissed)
             {
-                enemyAttackMessage = $"{EnemyCharacter.Name} loses their footing and misses!";
+                enemyAttackMessage = $"{enemyCharacter.Name} loses their footing and misses!";
             }
-            else if (EnemyCharacter.LastAttackCriticalHit)
+            else if (enemyCharacter.LastAttackCriticalHit)
             {
-                enemyAttackMessage = $"CRITICAL HIT! {EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!";
+                enemyAttackMessage = $"CRITICAL HIT! {enemyCharacter.Name} hits {playerCharacter.Name} for {attackDamage} damage!";
                 attackColour = ConsoleColor.Yellow;
             }
             else if (enemyWasConcussed)
             {
-                enemyAttackMessage = $"{EnemyCharacter.Name} is dazed and hits {PlayerCharacter.Name} for {attackDamage} damage!";
+                enemyAttackMessage = $"{enemyCharacter.Name} is dazed and hits {playerCharacter.Name} for {attackDamage} damage!";
             }
             else
             {
-                enemyAttackMessage = $"{EnemyCharacter.Name} hits {PlayerCharacter.Name} for {attackDamage} damage!";
+                enemyAttackMessage = $"{enemyCharacter.Name} hits {playerCharacter.Name} for {attackDamage} damage!";
             }
             
             ConsoleColour.SwitchConsoleColour($"[ENEMY]  {enemyAttackMessage}\n", attackColour);
@@ -281,8 +297,8 @@ namespace CET2007_Victor_Prevot_Assignment
             Console.WriteLine("=======================");
             Console.WriteLine("====== DUEL OVER ======");
             Console.WriteLine("=======================\n");
-            ConsoleColour.SwitchConsoleColour($"{PlayerCharacter.Name}: {PlayerCharacter.Health}/{PlayerCharacter.MaxHealth} HP\n", PlayerCharacter.GetSideColour());
-            ConsoleColour.SwitchConsoleColour($"{EnemyCharacter.Name}: {EnemyCharacter.Health}/{EnemyCharacter.MaxHealth} HP\n", EnemyCharacter.GetSideColour());
+            ConsoleColour.SwitchConsoleColour($"{playerCharacter.Name}: {playerCharacter.Health}/{playerCharacter.MaxHealth} HP\n", playerCharacter.GetSideColour());
+            ConsoleColour.SwitchConsoleColour($"{enemyCharacter.Name}: {enemyCharacter.Health}/{enemyCharacter.MaxHealth} HP\n", enemyCharacter.GetSideColour());
         }
     }
 }

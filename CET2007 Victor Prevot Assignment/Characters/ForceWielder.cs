@@ -24,7 +24,7 @@
         /// <returns>A string representing the character type: "Jedi" if aligned with the light side, "Sith" if aligned with the dark side.</returns>
         public override string GetCharacterTypeName()
         {
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 return "Jedi";
             }
@@ -49,7 +49,7 @@
         /// <returns>The Force Push description for the light side, or the Force Lightning description for the dark side.</returns>
         public override string GetCharacterSpecialAbilityDescription()
         {
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 return "Force Push (Light)\nHurls the enemy back with a burst of kinetic energy, dealing 75% damage of a normal attack\nand leaving them off-balance with a 50% miss chance on their next strike.\nCooldown: 3 turns";
             }

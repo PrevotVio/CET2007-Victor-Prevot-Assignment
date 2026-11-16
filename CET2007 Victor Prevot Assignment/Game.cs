@@ -6,7 +6,8 @@ using System.Text.Json;
 namespace CET2007_Victor_Prevot_Assignment
 {
     /// <summary>
-    /// Main game class. Holds the list of all the characters and runs the main menu. Handles the entire game's logic.
+    /// Main game class. Holds the list of all the characters, list of duel history and runs the main menu.
+    /// Handles the entire game's logic.
     /// </summary>
     public class Game
     {
@@ -14,6 +15,11 @@ namespace CET2007_Victor_Prevot_Assignment
         /// List of all of the characters in the game.
         /// </summary>
         private List<Character> characters;
+
+        /// <summary>
+        /// List of all past duels played and their outcome.
+        /// </summary>
+        private List<DuelSaveData> duelHistory;
 
         /// <summary>
         /// Random object that's used to pick a random enemy for each duel.
@@ -28,10 +34,12 @@ namespace CET2007_Victor_Prevot_Assignment
 
         /// <summary>
         /// Creates the game and creates the characters list, which is then filled by LoadCharacters.
+        /// Also creates the history of past duels.
         /// </summary>
         public Game()
         {
             characters = new List<Character>();
+            duelHistory = new List<DuelSaveData>();
         }
 
         /// <summary>
@@ -42,7 +50,7 @@ namespace CET2007_Victor_Prevot_Assignment
             Character playerCharacter;
             Character enemyCharacter;
 
-            if (LoadCharacters() == false)
+            if (!LoadCharacters() || !LoadDuelHistory())
             {
                 Console.Write("Press any key to exit the program...");
                 Console.ReadKey();
@@ -89,6 +97,12 @@ namespace CET2007_Victor_Prevot_Assignment
                         DuelLogObserver duelLog = new DuelLogObserver("Duel log");
                         duel.Register(duelLog);
                         duel.Run();
+                        
+                        if (!SaveDuelRecord(duel, playerCharacter, enemyCharacter))
+                        {
+                            Console.Write("Press any key to return to the menu...");
+                            Console.ReadKey();
+                        }
 
                         playerCharacter.ResetCharacterForNextDuel();
                         enemyCharacter.ResetCharacterForNextDuel();
@@ -369,10 +383,10 @@ namespace CET2007_Victor_Prevot_Assignment
         /// </summary>
         private void SortCharacters()
         {
-            bool menuIsRunning = true;
+            bool inputIsValid = false;
             string userInput;
             
-            while (menuIsRunning)
+            while (!inputIsValid)
             {
                 Console.Write("Sort characters by (Health/Attack/Defence), or (Back) to return: ");
 
@@ -395,12 +409,12 @@ namespace CET2007_Victor_Prevot_Assignment
                     }
 
                     Console.WriteLine();
-                    menuIsRunning = false;
+                    inputIsValid = true;
                 }
                 else if (userInput == "back")
                 {
                     Console.WriteLine();
-                    menuIsRunning = false;
+                    inputIsValid = true;
                 }
                 else
                 {
@@ -497,7 +511,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
                     characters.Add(CharacterFactory.CreateCharacter(c.Type, c.ID, c.Name, c.IsLightSide, c.Health, c.Attack, c.Defence));
 
-                    if (c.IsLightSide == true)
+                    if (c.IsLightSide)
                     {
                         lightCharacterCount += 1;
                     }
@@ -541,6 +555,85 @@ namespace CET2007_Victor_Prevot_Assignment
             {
                 ConsoleColour.SwitchConsoleColour($"Unexpected error loading characters from {CharactersFilePath}: {e.Message}\n", ConsoleColor.DarkRed);
                 logger.Log($"[ERROR] Unexpected error loading characters from {CharactersFilePath}: {e.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Loads the duel history from duels.json using the SaveDataManager.
+        /// If the file doesn't exist yet, no duels have been played, so the history just stays empty.
+        /// If the file is malformed, then an error message is shown and logged, and the program ends.
+        /// </summary>
+        /// <returns>True if the history was loaded or if the file doesn't exist yet, and false if it couldn't be loaded.</returns>
+        private bool LoadDuelHistory()
+        {
+            Logger logger = Logger.GetInstance();
+
+            try
+            {
+                SaveDataManager<DuelSaveData> saveDataDuel = new SaveDataManager<DuelSaveData>(DuelsFilePath);
+
+                duelHistory = saveDataDuel.DataLoad();
+
+                return true;
+            }
+            catch (FileNotFoundException)
+            {
+                logger.Log($"No duel history found in {DuelsFilePath}, starting with an empty history.");
+                return true;
+            }
+            catch (JsonException e)
+            {
+                ConsoleColour.SwitchConsoleColour($"Error. {DuelsFilePath} is malformed: {e.Message}\nDelete {DuelsFilePath} to start a new duel history.\n", ConsoleColor.DarkRed);
+                logger.Log($"[ERROR] {DuelsFilePath} is malformed: {e.Message}");
+                return false;
+            }
+            catch (Exception e)
+            {
+                ConsoleColour.SwitchConsoleColour($"Unexpected error loading duel history from {DuelsFilePath}: {e.Message}\n", ConsoleColor.DarkRed);
+                logger.Log($"[ERROR] Unexpected error loading duel history from {DuelsFilePath}: {e.Message}");
+                return false;
+            }
+        }
+        
+        /// <summary>
+        /// Creates a record of the duel that just finished (shows both characters, the result, rounds played and the date),
+        /// then adds it to the duel history, and saves the full history to duels.json using the SaveDataManager.
+        /// If the history can't be saved, then an error message is shown and logged, and the game carries on as it was.
+        /// </summary>
+        /// <param name="duel">The duel that just finished.</param>
+        /// <param name="playerCharacter">The player character.</param>
+        /// <param name="enemyCharacter">The enemy character.</param>
+        /// <returns>True if the duel history was saved, and false if it couldn't be saved.</returns>
+        private bool SaveDuelRecord(Duel duel, Character playerCharacter, Character enemyCharacter)
+        {
+            Logger logger = Logger.GetInstance();
+
+            DuelSaveData duelRecord = new DuelSaveData();
+            duelRecord.PlayerCharacterName = playerCharacter.Name;
+            duelRecord.EnemyCharacterName = enemyCharacter.Name;
+            duelRecord.DuelResult = duel.DuelResult;
+            duelRecord.RoundsPlayed = duel.RoundsPlayed;
+            duelRecord.Date = DateTime.Now;
+
+            duelHistory.Add(duelRecord);
+
+            try
+            {
+                SaveDataManager<DuelSaveData> saveDataDuel = new SaveDataManager<DuelSaveData>(DuelsFilePath);
+                saveDataDuel.DataSave(duelHistory);
+                return true;
+            }
+            catch (IOException e)
+            {
+                ConsoleColour.SwitchConsoleColour($"Error. Could not save the duel record to {DuelsFilePath}: {e.Message}\n", ConsoleColor.DarkRed);
+                logger.Log($"[ERROR] Could not save the duel record to {DuelsFilePath}: {e.Message}");
+                return false;
+            }
+            catch (Exception e)
+            {
+                ConsoleColour.SwitchConsoleColour($"Unexpected error saving the duel record to {DuelsFilePath}: {e.Message}\n", ConsoleColor.DarkRed);
+                logger.Log($"[ERROR] Unexpected error saving the duel record to {DuelsFilePath}: {e.Message}");
                 return false;
             }
         }

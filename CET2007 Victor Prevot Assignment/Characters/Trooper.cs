@@ -24,7 +24,7 @@
         /// <returns>A string representing the character type: "Clone Trooper" if aligned with the light side, "Battle Droid" if aligned with the dark side.</returns>
         public override string GetCharacterTypeName()
         {
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 return "Clone Trooper";
             }
@@ -49,7 +49,7 @@
         /// <returns>The Healing Station description for the light side, or the Support Droid description for the dark side.</returns>
         public override string GetCharacterSpecialAbilityDescription()
         {
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 return "Healing Station (Light)\nSets up a field medical unit that restores 20% of maximum health (capped at full HP).\nCan't be used at full health.\nCooldown: 4 turns";
             }

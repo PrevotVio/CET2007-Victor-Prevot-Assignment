@@ -33,7 +33,7 @@
         /// <returns>The number of turns for the special ability cooldown. In BountyHunter, it's 2 for the light side, and 3 for the dark side.</returns>
         public override int GetSpecialAbilityCooldownTurns()
         {
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 return 2;
             }
@@ -49,7 +49,7 @@
         /// <returns>The Smoke Grenade description for the light side, or the Concussion Grenade description for the dark side.</returns>
         public override string GetCharacterSpecialAbilityDescription()
         {
-            if (IsLightSide == true)
+            if (IsLightSide)
             {
                 return "Smoke Grenade (Light)\nDeploys a thick screen of obscuring gas.\nEnemy attacks have an 80% miss chance on their next action,\ndropping to 40% on the turn after before clearing.\nCooldown: Locked until smoke clears (2 turns)";
             }
