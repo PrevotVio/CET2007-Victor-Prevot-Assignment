@@ -70,7 +70,8 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine("3. Sort characters");
                 Console.WriteLine("4. View characters");
                 Console.WriteLine("5. Characters guide");
-                Console.WriteLine("6. Exit");
+                Console.WriteLine("6. View duel history");
+                Console.WriteLine("7. Exit");
 
                 Console.Write("\nChoose an option: ");
                 string userChoice = Console.ReadLine();
@@ -157,6 +158,17 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.ReadKey();
                         break;
                     case "6":
+                        Console.Clear();
+                        Console.WriteLine("==========================");
+                        Console.WriteLine("====== DUEL HISTORY ======");
+                        Console.WriteLine("==========================\n");
+                        
+                        ShowDuelHistory();
+                        
+                        Console.Write("Press any key to return to the menu...");
+                        Console.ReadKey();
+                        break;
+                    case "7":
                         Console.WriteLine("Exiting program.\n");
                         Console.Write("Press any key to exit the program...");
                         Console.ReadKey();
@@ -462,6 +474,47 @@ namespace CET2007_Victor_Prevot_Assignment
                 ConsoleColour.SwitchConsoleColour($"{c.ID}. {c.Name} ({c.GetCharacterTypeName()})",  c.GetSideColour());
                 Console.WriteLine($"{c.GetCharacterSpecialAbilityDescription()}\n");
             }
+        }
+
+        /// <summary>
+        /// Displays the duel history, newest duel first. Each line shows the date, both characters, the result and the rounds played.
+        /// Wins are shown in green, losses in red, and quits in the normal colour.
+        /// If no duels have been played yet, a message says so instead.
+        /// Shows a reversed copy of the duel history, so the saved order is unchanged.
+        /// </summary>
+        private void ShowDuelHistory()
+        {
+            if (duelHistory.Count == 0)
+            {
+                Console.WriteLine("No duels played yet.\n");
+                return;
+            }
+            
+            List<DuelSaveData> duelHistoryNewest = new List<DuelSaveData>(duelHistory);
+            duelHistoryNewest.Reverse();
+            int i = 1;
+
+            foreach (DuelSaveData d in duelHistoryNewest)
+            {
+                string duelMessage = $"{i}. {d.Date.ToString("yyyy-MM-dd HH:mm")} | {d.PlayerCharacterName} vs {d.EnemyCharacterName} | {d.DuelResult} | {d.RoundsPlayed} rounds";
+
+                if (d.DuelResult == "Player won")
+                {
+                    ConsoleColour.SwitchConsoleColour(duelMessage, ConsoleColor.Green);
+                }
+                else if (d.DuelResult == "Enemy won")
+                {
+                    ConsoleColour.SwitchConsoleColour(duelMessage, ConsoleColor.Red);
+                }
+                else
+                {
+                    Console.WriteLine(duelMessage);
+                }
+
+                i++;
+            }
+            
+            Console.WriteLine();
         }
 
         /// <summary>
