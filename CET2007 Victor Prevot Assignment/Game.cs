@@ -162,7 +162,7 @@ namespace CET2007_Victor_Prevot_Assignment
                         Console.WriteLine("==========================");
                         Console.WriteLine("====== DUEL HISTORY ======");
                         Console.WriteLine("==========================\n");
-                        
+
                         ShowDuelHistory();
                         
                         Console.Write("Press any key to return to the menu...");
@@ -464,7 +464,7 @@ namespace CET2007_Victor_Prevot_Assignment
         private void ShowCharactersGuide()
         {
             Console.WriteLine("--- Combat basics ---\n");
-            Console.WriteLine("Normal attack: Attacker's attack - Defender's defence (minimum 1 damage).\n");
+            Console.WriteLine("Normal attack: Attacker's attack minus Defender's defence (minimum 1 damage).\n");
             Console.WriteLine("Defend: Halves the next hit from the enemy and lowers special cooldown by an extra turn.\n");
             Console.WriteLine("Every normal attack has a 10% chance to be a critical hit (double damage).");
 
@@ -478,7 +478,7 @@ namespace CET2007_Victor_Prevot_Assignment
 
         /// <summary>
         /// Displays the duel history, newest duel first. Each line shows the date, both characters, the result and the rounds played.
-        /// Wins are shown in green, losses in red, and quits in the normal colour.
+        /// Wins are shown in green, losses in red, and quits in the normal colour (As per legend).
         /// If no duels have been played yet, a message says so instead.
         /// Shows a reversed copy of the duel history, so the saved order is unchanged.
         /// </summary>
@@ -489,7 +489,11 @@ namespace CET2007_Victor_Prevot_Assignment
                 Console.WriteLine("No duels played yet.\n");
                 return;
             }
-            
+
+            ConsoleColour.SwitchConsoleColour("Green - Player won.", ConsoleColor.Green);
+            ConsoleColour.SwitchConsoleColour("Red - Enemy won.\n", ConsoleColor.Red);
+            Console.WriteLine("Duels sorted by newest to oldest:\n");
+
             List<DuelSaveData> duelHistoryNewest = new List<DuelSaveData>(duelHistory);
             duelHistoryNewest.Reverse();
             int i = 1;

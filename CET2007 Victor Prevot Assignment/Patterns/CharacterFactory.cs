@@ -14,7 +14,7 @@ namespace CET2007_Victor_Prevot_Assignment
         /// <param name="id">ID of the character.</param>
         /// <param name="name">Name of the character.</param>
         /// <param name="isLightSide">Shows whether the character is on the light or the dark side. True = light side, False = dark side.</param>
-        /// <param name="health">Health of each character.</param>
+        /// <param name="health">Health of the character.</param>
         /// <param name="attack">The attack of the character.</param>
         /// <param name="defence">The defence of the character.</param>
         /// <returns>A new character instance matching the requested type.</returns>
